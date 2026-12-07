@@ -1,0 +1,49 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}База и утилиты}{3}{}%
+\contentsline {subsection}{\numberline {1.1}Шаблон кода}{3}{}%
+\contentsline {subsection}{\numberline {1.2}Быстрый ввод-вывод}{4}{}%
+\contentsline {subsection}{\numberline {1.3}Стресс-тестирование}{4}{}%
+\contentsline {section}{\numberline {2}Теория чисел и алгебра}{5}{}%
+\contentsline {subsection}{\numberline {2.1}Расширенный алгоритм Евклида}{5}{}%
+\contentsline {subsection}{\numberline {2.2}Обратное по составному модулю}{5}{}%
+\contentsline {subsection}{\numberline {2.3}Китайская теорема об остатках (КТО)}{5}{}%
+\contentsline {subsection}{\numberline {2.4}Линейное решето Эратосфена}{6}{}%
+\contentsline {subsection}{\numberline {2.5}Функция Эйлера}{6}{}%
+\contentsline {subsection}{\numberline {2.6}Дискретное логарифмирование и корень}{6}{}%
+\contentsline {subsection}{\numberline {2.7}Фибоначчи за O(log N)}{8}{}%
+\contentsline {subsection}{\numberline {2.8}Тест Миллера — Рабина}{8}{}%
+\contentsline {subsection}{\numberline {2.9}Сумма линейных функций по модулю}{8}{}%
+\contentsline {subsection}{\numberline {2.10}Метод Гаусса}{8}{}%
+\contentsline {subsection}{\numberline {2.11}FFT и NTT}{9}{}%
+\contentsline {subsection}{\numberline {2.12}OR / AND / XOR свертки}{9}{}%
+\contentsline {section}{\numberline {3}Структуры данных}{9}{}%
+\contentsline {subsection}{\numberline {3.1}Дерево Фенвика}{9}{}%
+\contentsline {subsection}{\numberline {3.2}Массовое Дерево Фенвика}{9}{}%
+\contentsline {subsection}{\numberline {3.3}Декартово Дерево}{10}{}%
+\contentsline {subsection}{\numberline {3.4}Heavy-Light Decomposition (HLD)}{11}{}%
+\contentsline {subsection}{\numberline {3.5}Центроидная декомпозиция}{11}{}%
+\contentsline {subsection}{\numberline {3.6}Dynamic Connectivity Problem (DCP)}{12}{}%
+\contentsline {section}{\numberline {4}Графы, паросочетания и потоки}{13}{}%
+\contentsline {subsection}{\numberline {4.1}Мосты и точки сочленения}{13}{}%
+\contentsline {subsection}{\numberline {4.2}Алгоритм Тарьяна (КСС / LCA)}{13}{}%
+\contentsline {subsection}{\numberline {4.3}Алгоритм Куна}{13}{}%
+\contentsline {subsection}{\numberline {4.4}Максимальное независимое множество}{14}{}%
+\contentsline {subsection}{\numberline {4.5}Покрытие путями}{14}{}%
+\contentsline {subsection}{\numberline {4.6}Венгерский алгоритм}{14}{}%
+\contentsline {subsection}{\numberline {4.7}Алгоритм Эдмондса — Карпа}{14}{}%
+\contentsline {subsection}{\numberline {4.8}Алгоритм Диница}{15}{}%
+\contentsline {subsection}{\numberline {4.9}Min-Cost Max-Flow}{15}{}%
+\contentsline {subsection}{\numberline {4.10}Алгоритм Штора — Вагнера (Min-Cut)}{15}{}%
+\contentsline {section}{\numberline {5}Строки}{15}{}%
+\contentsline {subsection}{\numberline {5.1}Z-функция}{15}{}%
+\contentsline {subsection}{\numberline {5.2}Префикс-функция}{15}{}%
+\contentsline {subsection}{\numberline {5.3}Суффиксный массив и LCP}{15}{}%
+\contentsline {subsection}{\numberline {5.4}Ахо — Корасик}{16}{}%
+\contentsline {subsection}{\numberline {5.5}Алгоритм Укконена}{16}{}%
+\contentsline {section}{\numberline {6}Оптимизации ДП, геометрия и эвристики}{16}{}%
+\contentsline {subsection}{\numberline {6.1}Convex Hull Trick (CHT)}{16}{}%
+\contentsline {subsection}{\numberline {6.2}Dynamic CHT}{16}{}%
+\contentsline {subsection}{\numberline {6.3}Дерево Ли Чао}{16}{}%
+\contentsline {subsection}{\numberline {6.4}Оптимизация Кнута и Divide \& Conquer DP}{16}{}%
+\contentsline {subsection}{\numberline {6.5}Пересечение полуплоскостей}{16}{}%
+\contentsline {subsection}{\numberline {6.6}Алгоритм имитации отжига}{16}{}%
