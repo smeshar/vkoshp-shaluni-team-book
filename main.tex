@@ -1,0 +1,867 @@
+\documentclass[12pt, a4paper]{extarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[english, russian]{babel}
+\usepackage[
+    a4paper,
+    left=1.2cm,
+    right=1.2cm,
+    top=1.5cm,
+    bottom=1.2cm,
+    headheight=20pt,
+    headsep=0.35cm
+]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{upquote}
+
+% Колонтитулы как в PDF: название команды слева, "Page X of Y" справа, без нижнего колонтитула
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Shaluni}
+\fancyhead[R]{Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Отступы и колонки
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.6cm}
+
+% Стиль кода как в PDF (моноширинный, ч/б, без рамок, с поддержкой кириллицы в комментариях)
+\lstset{
+    basicstyle=\small\ttfamily,
+    columns=fixed,
+    basewidth=0.5em,
+    keepspaces=true,
+    tabsize=4,
+    breaklines=true,
+    showstringspaces=false,
+    aboveskip=4pt,
+    belowskip=6pt,
+    xleftmargin=0pt,
+    extendedchars=true,
+    literate=
+        {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1
+        {е}{{\cyre}}1 {ё}{{\cyryo}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1
+        {й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1
+        {о}{{\cyro}}1 {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1
+        {у}{{\cyru}}1 {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1
+        {ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1 {ы}{{\cyrery}}1
+        {ь}{{\cyrsftsn}}1 {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1
+        {А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1 {Д}{{\CYRD}}1
+        {Е}{{\CYRE}}1 {Ё}{{\CYRYO}}1 {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1 {И}{{\CYRI}}1
+        {Й}{{\CYRISHRT}}1 {К}{{\CYRK}}1 {Л}{{\CYRL}}1 {М}{{\CYRM}}1 {Н}{{\CYRN}}1
+        {О}{{\CYRO}}1 {П}{{\CYRP}}1 {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1
+        {У}{{\CYRU}}1 {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1
+        {Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1
+        {Ь}{{\CYRSFTSN}}1 {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1
+}
+
+\begin{document}
+
+\tableofcontents
+\newpage
+
+% При желании сжать разделы с короткими кодами в 2 колонки (как на стр. 16-24 PDF),
+% просто оберните нужную часть в \begin{multicols}{2} ... \end{multicols}
+
+\section{База и утилиты}
+
+\subsection{Шаблон кода}
+\begin{lstlisting}
+#include <bits/stdc++.h>
+using namespace std;
+
+mt19937_64 rnd(chrono::steady_clock::now().time_since_epoch().count());
+ld rndForP() {return ((ld)rnd() / (ld)RAND_MAX); } // Для проверки вероятности в отжиге
+
+// 200 megabytes
+const ll MAX_MEGABYTES = 200 << 20;
+
+char buf[MAX_MEGABYTES];
+size_t ptr = 0;
+void* operator new(size_t s) {
+    ptr += s;
+    return buf + ptr - s;
+}
+void operator delete(void*) noexcept {}
+
+#define all(x) x.begin(),x.end()
+#define rall(x) x.rbegin(),x.rend()
+#define eb emplace_back
+
+#ifndef MATVEYPRO
+#pragma GCC optimize("O3,unroll-loops")
+#pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
+#endif
+
+using ll = long long;
+using ull = unsigned long long;
+using ld = long double;
+using _type = ll;
+using vi = vector<_type>;
+using ii = pair<_type, _type>;
+using vvi = vector<vi>;
+using vii = vector<ii>;
+using vb = vector<bool>;
+using vs = vector<string>;
+
+istream& operator>>(istream& in, ii& a) {
+    in >> a.first >> a.second;
+    return in;
+}
+
+ostream& operator<<(ostream& out, const ii& a) {
+    out << a.first << ' ' << a.second << '\n';
+    return out;
+}
+
+template <typename T>
+istream& operator>>(istream& in, vector<T>& v) {
+    for (auto& i : v) in >> i;
+    return in;
+}
+
+template <typename T>
+ostream& operator<<(ostream& out, const vector<T>& v) {
+    for (const auto& i : v) out << i << ' ';
+    return out;
+}
+
+template <typename T, typename T2>
+ostream& operator<<(ostream& out, const unordered_map<T, T2> m) {
+    for (auto& [a, b] : m) out << a << ' ' << b << '\n';
+    return out;
+}
+
+void solve() {
+    
+}
+
+signed main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+#ifdef MATVEYPRO
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+    auto start = chrono::high_resolution_clock::now();
+#endif
+    ll t = 1;
+    // cin >> t;
+    while (t--) solve();
+
+#ifdef MATVEYPRO
+    auto end = chrono::high_resolution_clock::now();
+    cout << "code time = " << fixed << setprecision(6)
+         << chrono::duration<double, ratio<1>>(end - start).count() << "sec\n";
+#endif
+}
+
+\end{lstlisting}
+
+\subsection{Быстрый ввод-вывод}
+\begin{lstlisting}[language=C++]
+\end{lstlisting}
+
+\subsection{Стресс-тестирование}
+g++ a.cpp. Файл a.bat. Запустить --- просто a.bat. Рандом хороший нужен, часто меняющийся.
+\begin{lstlisting}
+:beg
+gen.exe > in.txt
+a.exe < in.txt > out1.txt
+b.exe < in.txt > out2.txt
+fc out1.txt out2.txt
+if errorlevel 1 goto bug
+goto beg
+:bug
+echo found!
+
+
+RE stress:
+:beg
+gen.exe > in.txt
+sol.exe < in.txt > out.txt || exit
+goto beg
+\end{lstlisting}
+
+\section{Теория чисел и алгебра}
+
+\subsection{Расширенный алгоритм Евклида}
+\begin{lstlisting}[language=C++]
+pair <ll, ll> gcd(ll x, ll y) {
+    if (y == 0) {
+        return {1, 0};
+    }
+    if (x < y) {
+        swap(x, y);
+    }
+    pair <int, int> prevAns = gcd(y, x % y);
+    pair <int, int> ans = {prevAns.second, prevAns.first + (prevAns.second * (x / y))};
+    return ans;
+}
+\end{lstlisting}
+
+\subsection{Обратное по составному модулю}
+Находит $x$: $a x \equiv 1 \pmod m$, либо $-1$, если $\gcd(a, m) \ne 1$.
+
+\begin{lstlisting}[language=C++]
+ll exgcd(ll a, ll b, ll& x, ll& y) {
+    if (b == 0) { x = 1; y = 0; return a; }
+    ll x1, y1;
+    ll g = exgcd(b, a % b, x1, y1);
+    x = y1;
+    y = x1 - (a / b) * y1;
+    return g;
+}
+
+ll modinv(ll a, ll m) {
+    ll x, y;
+    ll g = exgcd(a, m, x, y);
+    if (g != 1) return -1;
+    return (x % m + m) % m;
+}
+\end{lstlisting}
+
+\subsection{Китайская теорема об остатках (КТО)}
+Решает систему $x \equiv r_1 \pmod{m_1}$, $x \equiv r_2 \pmod{m_2}$ (модули не обязаны быть взаимно простыми). Возвращает $\{r, \operatorname{lcm}(m_1, m_2)\}$ или $\{-1, -1\}$, если решений нет.
+
+\begin{lstlisting}[language=C++]
+ii crt(ll r1, ll m1, ll r2, ll m2) {
+    ll x, y;
+    ll g = exgcd(m1, m2, x, y);
+    if ((r2 - r1) % g != 0) return {-1, -1};
+    ll lcm = m1 / g * m2;
+    __int128 k = (__int128)(r2 - r1) / g * x % (m2 / g);
+    ll r = (ll)((r1 + k * m1) % lcm);
+    if (r < 0) r += lcm;
+    return {r, lcm};
+}
+\end{lstlisting}
+
+\subsection{Линейное решето Эратосфена}
+\begin{lstlisting}[language=C++]
+vector <ll> primes;
+vector <ll> minDiv(MAXN + 1, -1);
+for (ll i = 2; i <= MAXN; ++i) {
+    if (minDiv[i] == -1) {
+        primes.eb(i);
+        minDiv[i] = i;
+    }
+    for (auto j : primes) {
+        if (i > MAXN / j) {
+            break;
+        }
+        minDiv[val] = j;
+        if (j == minDiv[i]) {
+            break;
+        }
+    }
+}
+\end{lstlisting}
+
+\subsection{Функция Эйлера}
+\begin{lstlisting}[language=C++]
+ll fi(ll a) {
+    ll ans = 1;
+    for (ll i = 2; i * i <= a; ++i) {
+        if (a % i != 0) {
+            continue;
+        }
+        ans *= i - 1;
+        a /= i;
+        while (a % i == 0) {
+            a /= i;
+            ans *= i;
+        }
+    }
+    return ans;
+}
+\end{lstlisting}
+
+\subsection{Дискретное логарифмирование и корень}
+\texttt{disclog} ищет минимальное $x \ge 0$: $a^x \equiv b \pmod m$ (или $-1$).
+\texttt{proot} находит первообразный корень по простому $p$.
+\texttt{discroot} находит один корень $x^k \equiv a \pmod p$ для простого $p$ (или $-1$).
+\begin{lstlisting}[language=C++]
+ll binpow(ll a, ll e, ll m) {
+    ll res = 1 % m;
+    a %= m;
+    while (e > 0) {
+        if (e & 1) res = (__int128)res * a % m;
+        a = (__int128)a * a % m;
+        e >>= 1;
+    }
+    return res;
+}
+
+ll disclog(ll a, ll b, ll m) {
+    a %= m; b %= m;
+    ll k = 1 % m, add = 0, g;
+    while ((g = gcd(a, m)) > 1) {
+        if (b == k) return add;
+        if (b % g) return -1;
+        b /= g; m /= g; add++;
+        k = (__int128)k * (a / g) % m;
+    }
+    ll n = sqrt(m) + 1;
+    ll an = binpow(a, n, m);
+    unordered_map<ll, ll> vals;
+    for (ll q = 0, cur = b; q <= n; q++) {
+        vals[cur] = q;
+        cur = (__int128)cur * a % m;
+    }
+    for (ll p = 1, cur = k; p <= n; p++) {
+        cur = (__int128)cur * an % m;
+        if (vals.count(cur)) return n * p - vals[cur] + add;
+    }
+    return -1;
+}
+
+ll proot(ll p) {
+    vi fact;
+    ll phi = p - 1, n = phi;
+    for (ll i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            fact.eb(i);
+            while (n % i == 0) n /= i;
+        }
+    }
+    if (n > 1) fact.eb(n);
+    for (ll res = 2; res <= p; res++) {
+        bool ok = true;
+        for (ll f : fact) {
+            if (binpow(res, phi / f, p) == 1) { ok = false; break; }
+        }
+        if (ok) return res;
+    }
+    return -1;
+}
+
+ll discroot(ll k, ll a, ll p) {
+    a %= p;
+    if (a == 0) return 0;
+    ll g = proot(p);
+    ll y = disclog(binpow(g, k, p), a, p);
+    if (y == -1) return -1;
+    return binpow(g, y, p);
+}
+\end{lstlisting}
+
+\subsection{Фибоначчи за O(log N)}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Тест Миллера — Рабина}
+\begin{lstlisting}[language=C++]
+Быстрая проверка на простАту
+vector <ull> primes = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};
+
+bool isPrime(ull n) {
+    for (auto i : primes) {
+        if (i == n) {
+            return true;
+        }
+    }
+    ull sn = n;
+    --n;
+    ull d;
+    int s = 0;
+    while (n % 2 == 0) {
+        ++s;
+        n /= 2;
+    }
+    d = n;
+    n = sn;
+    for (auto a : primes) {
+        ull x = getPow(a, d, n);
+        if ((x == 1) || (x == n - 1)) {
+            continue;
+        }
+        ull prev = x;
+        bool flag = false;
+        for (int i = 0; i < s - 1; ++i) {
+            x = getPow(prev, 2, n);
+            if (x == n - 1) {
+                flag = true;
+                break;
+            }
+            if ((x == 1) && (prev != n - 1)) {
+                return false;
+            }
+            prev = x;
+        }
+        if (!flag) {
+            return false;
+        }
+    }
+    return true;
+}
+
+\end{lstlisting}
+
+\subsection{Сумма линейных функций по модулю}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Метод Гаусса}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{FFT и NTT}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{OR / AND / XOR свертки}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\section{Структуры данных}
+
+\subsection{Дерево Фенвика}
+\begin{lstlisting}[language=C++]
+// Размер массива t должен быть n + 1 (индексация 1..n)
+void add(int i, long long x) {
+    for (; i <= n; i += i & -i) t[i] += x;
+}
+
+long long sum(int i) {
+    long long res = 0;
+    for (; i > 0; i -= i & -i) res += t[i];
+    return res;
+}
+
+long long sum(int l, int r) {
+    return sum(r) - sum(l - 1);
+}
+\end{lstlisting}
+
+\subsection{Массовое Дерево Фенвика}
+\begin{lstlisting}[language=C++]
+// Два массива B1 и B2 размера n + 1 (1-индексация)
+void add_bit(vector<long long>& b, int i, ll x) {
+    for (; i <= n; i += i & -i) b[i] += x;
+}
+
+ll sum_bit(const vector<ll>& b, int i) {
+    ll res = 0;
+    for (; i > 0; i -= i & -i) res += b[i];
+    return res;
+}
+
+// Прибавить x на отрезке [l, r]
+void range_add(int l, int r, long long x) {
+    add_bit(B1, l, x);
+    add_bit(B1, r + 1, -x);
+    // Компенсируем лишние слагаемые для префиксов >= l и > r
+    add_bit(B2, l, x * (l - 1));
+    add_bit(B2, r + 1, -x * r);
+}
+
+// Сумма на префиксе [1, i]
+ll pref_sum(int i) {
+    return sum_bit(B1, i) * i - sum_bit(B2, i);
+}
+
+// Сумма на отрезке [l, r]
+ll range_sum(int l, int r) {
+    return pref_sum(r) - pref_sum(l - 1);
+}
+
+\end{lstlisting}
+
+\subsection{Декартово Дерево}
+\begin{lstlisting}[language=C++]
+struct Node {
+    ll x, y, sz;
+    Node *lf, *rg;
+
+    Node(): x(0), y(0), sz(1), lf(nullptr), rg(nullptr) {}
+
+    Node(ll x): x(x), y(rnd()), sz(1), lf(nullptr), rg(nullptr) {}
+};
+
+ll getSz(Node *v) {
+    if (!v) {
+        return 0;
+    }
+    return v->sz;
+}
+
+void recount(Node *v) {
+    v->sz = 1 + getSz(v->lf) + getSz(v->rg);
+}
+
+pair <Node*, Node*> split(Node *v, ll key) {
+// Слева все меньше либо равные, справа большие
+    if (!v) {
+        return {nullptr, nullptr};
+    }
+    if (v->x <= key) {
+        pair <Node*, Node*> nw = split(v->rg, key);
+        v->rg = nw.first;
+        recount(v);
+        return {v, nw.second};
+    }
+    pair <Node*, Node*> nw = split(v->lf, key);
+    v->lf = nw.second;
+    recount(v);
+    return {nw.first, v};
+}
+
+Node* merge(Node *lf, Node *rg) {
+    if (!lf) {
+        return rg;
+    }
+    if (!rg) {
+        return lf;
+    }
+    if (lf->y > rg->y) {
+        lf->rg = merge(lf->rg, rg);
+        recount(lf);
+        return lf;
+    }
+    rg->lf = merge(lf, rg->lf);
+    recount(rg);
+    return rg;
+}
+
+ll get(ll l, ll r, Node *&root) {
+    pair <Node*, Node*> fst = split(root, l - 1);
+    pair <Node*, Node*> snd = split(fst.second, r);
+    ll ans = getSz(snd.first);
+    fst.second = merge(snd.first, snd.second);
+    root = merge(fst.first, fst.second);
+    return ans;
+}
+
+\end{lstlisting}
+
+\subsection{Heavy-Light Decomposition (HLD)}
+\begin{lstlisting}[language=C++]
+
+
+
+\end{lstlisting}
+
+\subsection{Центроидная декомпозиция}
+\begin{lstlisting}[language=C++]
+struct centroid {
+    ll n;
+    vvi g;
+    vi sz, cpar;
+    vb used;
+
+    centroid(ll n) : n(n), g(n), sz(n), cpar(n, -1), used(n, false) {}
+
+    void addedge(ll u, ll v) { g[u].eb(v); g[v].eb(u); }
+
+    void dfssz(ll v, ll p) {
+        sz[v] = 1;
+        for (ll to : g[v]) {
+            if (to == p || used[to]) continue;
+            dfssz(to, v);
+            sz[v] += sz[to];
+        }
+    }
+
+    ll findcent(ll v, ll p, ll tot) {
+        for (ll to : g[v])
+            if (to != p && !used[to] && sz[to] > tot / 2)
+                return findcent(to, v, tot);
+        return v;
+    }
+
+    void build(ll v, ll p = -1) {
+        dfssz(v, -1);
+        ll c = findcent(v, -1, sz[v]);
+        used[c] = true;
+        cpar[c] = p;
+        // обработка поддерева центроида c
+        for (ll to : g[c])
+            if (!used[to]) build(to, c);
+    }
+};
+\end{lstlisting}
+
+\subsection{Dynamic Connectivity Problem (DCP)}
+Оффлайн-задача о динамической связности через ДО по времени и СНМ с откатами за $O((n + q) \log q \log n)$. Каждое ребро добавляется на отрезок времени $[l, r]$ вызовом \texttt{add(1, 0, q - 1, l, r, e)}, затем вызывается \texttt{solve(1, 0, q - 1)}.
+\begin{lstlisting}[language=C++]
+struct dsu {
+    vi p, sz;
+    ll comps;
+    vector<pair<ll*, ll>> hist;
+
+    dsu(ll n) : p(n), sz(n, 1), comps(n) { iota(all(p), 0); }
+
+    ll find(ll v) { return p[v] == v ? v : find(p[v]); }
+
+    void save(ll& x, ll v) { hist.eb(&x, x); x = v; }
+
+    void unite(ll a, ll b) {
+        a = find(a); b = find(b);
+        if (a == b) return;
+        if (sz[a] < sz[b]) swap(a, b);
+        save(p[b], a);
+        save(sz[a], sz[a] + sz[b]);
+        save(comps, comps - 1);
+    }
+
+    ll snap() { return hist.size(); }
+
+    void rollback(ll s) {
+        while ((ll)hist.size() > s) {
+            *hist.back().first = hist.back().second;
+            hist.pop_back();
+        }
+    }
+};
+
+struct dcp {
+    ll q;
+    vector<vii> t;
+    vi ans;
+    dsu d;
+
+    dcp(ll n, ll q) : q(q), t(4 * q), ans(q), d(n) {}
+
+    void add(ll v, ll tl, ll tr, ll l, ll r, ii e) {
+        if (l >= r || r <= tl || tr <= l) return;
+        if (l <= tl && tr <= r) { t[v].eb(e); return; }
+        ll tm = (tl + tr) / 2;
+        add(2 * v + 1, tl, tm, l, r, e);
+        add(2 * v + 2, tm, tr, l, r, e);
+    }
+
+    void solve(ll v, ll tl, ll tr) {
+        ll s = d.snap();
+        for (auto [a, b] : t[v]) d.unite(a, b);
+        if (tr - tl == 1) {
+            ans[tl] = d.comps;
+        } else {
+            ll tm = (tl + tr) / 2;
+            solve(2 * v + 1, tl, tm);
+            solve(2 * v + 2, tm, tr);
+        }
+        d.rollback(s);
+    }
+};
+\end{lstlisting}
+
+\section{Графы, паросочетания и потоки}
+
+\subsection{Мосты и точки сочленения}
+\begin{lstlisting}[language=C++]
+ll timer = 0;
+vi tin, fup;
+vb used, iscut;
+vii bridges;
+
+// g[v] = {to, edgeid}, запуск: dfs(v, -1, g)
+void dfs(ll v, ll p, const vector<vii>& g) {
+    used[v] = true;
+    tin[v] = fup[v] = timer++;
+    ll ch = 0;
+    for (auto [to, id] : g[v]) {
+        if (id == p) continue;
+        if (used[to]) {
+            fup[v] = min(fup[v], tin[to]);
+        } else {
+            dfs(to, id, g);
+            fup[v] = min(fup[v], fup[to]);
+            if (fup[to] > tin[v]) bridges.eb(v, to);
+            if (fup[to] >= tin[v] && p != -1) iscut[v] = true;
+            ch++;
+        }
+    }
+    if (p == -1 && ch > 1) iscut[v] = true;
+}
+\end{lstlisting}
+
+\subsection{Алгоритм Тарьяна (КСС / LCA)}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Алгоритм Куна}
+\begin{lstlisting}[language=C++]
+vi mt, used;
+ll iter = 0;
+
+bool kuhn(ll v, const vvi& g) {
+    if (used[v] == iter) return false;
+    used[v] = iter;
+    for (ll to : g[v]) {
+        if (mt[to] == -1 || kuhn(mt[to], g)) {
+            mt[to] = v;
+            return true;
+        }
+    }
+    return false;
+}
+// mt.assign(m, -1); used.assign(n, 0);
+// for (ll v = 0; v < n; v++) { iter++; kuhn(v, g); }
+\end{lstlisting}
+
+\subsection{Максимальное независимое множество}
+В двудольном графе (теорема Кенига). Запускаем \texttt{maxmatch}, затем из всех свободных вершин левой доли идем чередующимся DFS: по ребрам из $L$ в $R$ и по ребрам паросочетания из $R$ в $L$.
+\begin{itemize}
+    \item Минимальное вершинное покрытие: $(L \setminus \text{usedl}) \cup (R \cap \text{usedr})$.
+    \item Максимальное независимое множество: $(L \cap \text{usedl}) \cup (R \setminus \text{usedr})$.
+\end{itemize}
+Функция возвращает $\{L_{\text{mis}}, R_{\text{mis}}\}$.
+\begin{lstlisting}[language=C++]
+vb usedl, usedr;
+
+void dfsmis(ll v, const vvi& g) {
+    usedl[v] = true;
+    for (ll to : g[v]) {
+        if (!usedr[to]) {
+            usedr[to] = true;
+            if (mt[to] != -1 && !usedl[mt[to]]) dfsmis(mt[to], g);
+        }
+    }
+}
+
+pair<vi, vi> maxindset(ll n, ll m, const vvi& g) {
+    maxmatch(n, m, g);
+    vb matchedl(n, false);
+    for (ll j = 0; j < m; j++)
+        if (mt[j] != -1) matchedl[mt[j]] = true;
+    usedl.assign(n, false); usedr.assign(m, false);
+    for (ll i = 0; i < n; i++)
+        if (!matchedl[i]) dfsmis(i, g);
+    vi misl, misr;
+    for (ll i = 0; i < n; i++) if (usedl[i]) misl.eb(i);
+    for (ll j = 0; j < m; j++) if (!usedr[j]) misr.eb(j);
+    return {misl, misr};
+}
+\end{lstlisting}
+
+\subsection{Покрытие путями}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Венгерский алгоритм}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Алгоритм Эдмондса — Карпа}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Алгоритм Диница}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Min-Cost Max-Flow}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Алгоритм Штора — Вагнера (Min-Cut)}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\section{Строки}
+
+\subsection{Z-функция}
+\begin{lstlisting}[language=C++]
+ll n = s.size();
+vi z(n);
+z[0] = n;
+
+ll l = 0, r = 0;
+
+for (ll i = 1; i < n; i++) {
+    if (i <= r) {
+        z[i] = min(z[i - l], r - i + 1);
+    }
+    while (i + z[i] < n && s[z[i]] == s[i + z[i]]) {
+        z[i]++;
+    }
+    if (i + z[i] - 1 > r) {
+        r = i + z[i] - 1;
+        l = i;
+    }
+}
+return z;
+\end{lstlisting}
+
+\subsection{Префикс-функция}
+\begin{lstlisting}[language=C++]
+\end{lstlisting}
+vi prefixfunc(const string& s) {
+    ll n = s.size();
+    vi p(n);
+    for (ll i = 1; i < n; i++) {
+        ll j = p[i - 1];
+        while (j > 0 && s[i] != s[j]) j = p[j - 1];
+        if (s[i] == s[j]) j++;
+        p[i] = j;
+    }
+    return p;
+}
+
+\subsection{Суффиксный массив и LCP}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Ахо — Корасик}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Алгоритм Укконена}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\section{Оптимизации ДП, геометрия и эвристики}
+
+\subsection{Convex Hull Trick (CHT)}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Dynamic CHT}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Дерево Ли Чао}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Оптимизация Кнута и Divide \& Conquer DP}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Пересечение полуплоскостей}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\subsection{Алгоритм имитации отжига}
+\begin{lstlisting}[language=C++]
+
+\end{lstlisting}
+
+\end{document}
