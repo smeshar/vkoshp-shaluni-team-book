@@ -45,6 +45,7 @@
     xleftmargin=0pt,
     extendedchars=true,
     literate=
+        {—}{{---}}1 {–}{{--}}1
         {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1
         {е}{{\cyre}}1 {ё}{{\cyryo}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1
         {й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1
@@ -69,17 +70,145 @@
 % При желании сжать разделы с короткими кодами в 2 колонки (как на стр. 16-24 PDF),
 % просто оберните нужную часть в \begin{multicols}{2} ... \end{multicols}
 
+\section{Общее}
+
+\subsection{Пробный тур}
+\begin{enumerate}
+    \item Проверить правила системы: считаются ли WA и CE за попытки, можно ли сдавать в уже решенную задачу.
+    \item Пописать код и посдавать каждому участнику команды.
+    \item Сравнить скорость локального компа и тестирующей системы на Флойде ($n \approx 1050$).
+    \item Запустить IDE, проверить все настройки, стандарт C++ и работу шаблона.
+    \item Проверить, есть ли \texttt{\_\_int128} и работают ли прагмы в тестирующей системе.
+    \item Проверить работу стресс-тестирования и печати кода.
+\end{enumerate}
+
+\subsection{Чеклист при отправке}
+\begin{enumerate}
+    \item Протестировать на всех примерах из условия и на своих тестах.
+    \item Проверить крайние случаи ($n = 0, 1$, все элементы равны, максимальные значения, переполнение).
+    \item Убрать дебаг-вывод и лишние \texttt{freopen}.
+    \item Перечитать формат ввода и вывода (регистр \texttt{YES}/\texttt{NO}, точность \texttt{setprecision}, перевод строки).
+    \item Проверить мультитест: все ли глобальные массивы и структуры очищаются между тестами.
+\end{enumerate}
+
+\subsection{Максимальное количество делителей}
+\begin{center}
+\small
+\begin{tabular}{|r|r|l|r|}
+\hline
+$\le N$ & $n$ & Факторизация & $d(n)$ \\
+\hline
+$20$ & $12$ & $2^2 \cdot 3^1$ & $6$ \\
+$50$ & $48$ & $2^4 \cdot 3^1$ & $10$ \\
+$100$ & $60$ & $2^2 \cdot 3^1 \cdot 5^1$ & $12$ \\
+$10^3$ & $840$ & $2^3 \cdot 3^1 \cdot 5^1 \cdot 7^1$ & $32$ \\
+$10^4$ & $7\,560$ & $2^3 \cdot 3^3 \cdot 5^1 \cdot 7^1$ & $64$ \\
+$10^5$ & $83\,160$ & $2^3 \cdot 3^3 \cdot 5^1 \cdot 7^1 \cdot 11^1$ & $128$ \\
+$10^6$ & $720\,720$ & $2^4 \cdot 3^2 \cdot 5^1 \cdot 7^1 \cdot 11^1 \cdot 13^1$ & $240$ \\
+$10^7$ & $8\,648\,640$ & $2^6 \cdot 3^3 \cdot 5^1 \cdot 7^1 \cdot 11^1 \cdot 13^1$ & $448$ \\
+$10^8$ & $73\,513\,440$ & $2^5 \cdot 3^3 \cdot 5^1 \cdot 7^1 \cdot 11^1 \cdot 13^1 \cdot 17^1$ & $768$ \\
+$10^9$ & $735\,134\,400$ & $2^6 \cdot 3^3 \cdot 5^2 \cdot 7^1 \cdot 11^1 \cdot 13^1 \cdot 17^1$ & $1\,344$ \\
+$10^{10}$ & $6\,983\,776\,800$ & $2^5 \cdot 3^3 \cdot 5^2 \cdot 7^1 \cdot 11^1 \cdot 13^1 \cdot 17^1 \cdot 19^1$ & $2\,304$ \\
+$10^{11}$ & $97\,772\,875\,200$ & $2^6 \cdot 3^3 \cdot 5^2 \cdot 7^2 \cdot 11^1 \cdot 13^1 \cdot 17^1 \cdot 19^1$ & $4\,032$ \\
+$10^{12}$ & $963\,761\,198\,400$ & $2^6 \cdot 3^4 \cdot 5^2 \cdot 7^1 \cdot 11^1 \cdot 13^1 \cdot 17^1 \cdot 19^1 \cdot 23^1$ & $6\,720$ \\
+$10^{15}$ & $866\,421\,317\,361\,600$ & $2^6 \cdot 3^4 \cdot 5^2 \cdot 7^1 \cdot 11^1 \cdot 13^1 \cdot 17^1 \cdot 19^1 \cdot 23^1 \cdot 29^1 \cdot 31^1$ & $26\,880$ \\
+$10^{18}$ & $897\,612\,484\,786\,617\,600$ & $2^8 \cdot 3^4 \cdot 5^2 \cdot 7^2 \cdot 11^1 \cdot 13^1 \cdot 17^1 \cdot 19^1 \cdot 23^1 \cdot 29^1 \cdot 31^1 \cdot 37^1$ & $103\,680$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Простые числа около степеней 10}
+В таблице указаны сдвиги $\Delta$, для которых $10^k + \Delta$ --- простое (удобно для модулей в хэшах).
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$10^1$ & $10^2$ & $10^3$ & $10^4$ & $10^5$ & $10^6$ & $10^7$ & $10^8$ & $10^9$ \\
+\hline
+& $-39$ & $-53$ & $-93$ & $-99$ & $-93$ & $-93$ & $-173$ & $-249$ \\
+& $-33$ & $-47$ & $-77$ & $-93$ & $-83$ & $-71$ & $-161$ & $-243$ \\
+& $-29$ & $-33$ & $-71$ & $-77$ & $-69$ & $-69$ & $-153$ & $-239$ \\
+& $-27$ & $-29$ & $-69$ & $-71$ & $-47$ & $-63$ & $-69$ & $-203$ \\
+$-8$ & $-21$ & $-23$ & $-59$ & $-39$ & $-41$ & $-57$ & $-59$ & $-117$ \\
+$-7$ & $-17$ & $-17$ & $-51$ & $-29$ & $-39$ & $-29$ & $-41$ & $-107$ \\
+$-5$ & $-11$ & $-9$ & $-33$ & $-11$ & $-21$ & $-27$ & $-29$ & $-71$ \\
+$-3$ & $-3$ & $-3$ & $-27$ & $-9$ & $-17$ & $-9$ & $-11$ & $-63$ \\
+\hline
+$+1$ & $+1$ & $+9$ & $+7$ & $+3$ & $+3$ & $+19$ & $+7$ & $+7$ \\
+$+3$ & $+3$ & $+13$ & $+9$ & $+19$ & $+33$ & $+79$ & $+37$ & $+9$ \\
+$+7$ & $+7$ & $+19$ & $+37$ & $+43$ & $+37$ & $+103$ & $+39$ & $+21$ \\
+$+9$ & $+9$ & $+21$ & $+39$ & $+49$ & $+39$ & $+121$ & $+49$ & $+33$ \\
+$+13$ & $+13$ & $+31$ & $+61$ & $+57$ & $+81$ & $+139$ & $+73$ & $+87$ \\
+$+19$ & $+27$ & $+33$ & $+67$ & $+69$ & $+99$ & $+141$ & $+81$ & $+93$ \\
+$+21$ & $+31$ & $+39$ & $+69$ & $+103$ & $+117$ & $+169$ & $+123$ & $+97$ \\
+$+27$ & $+37$ & $+49$ & $+79$ & $+109$ & $+121$ & $+189$ & $+127$ & $+103$ \\
+\hline
+\end{tabular}
+
+\vspace{6pt}
+
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$10^{10}$ & $10^{11}$ & $10^{12}$ & $10^{13}$ & $10^{14}$ & $10^{15}$ & $10^{16}$ & $10^{17}$ & $10^{18}$ \\
+\hline
+$-213$ & $-171$ & $-143$ & $-357$ & $-171$ & $-357$ & $-357$ & $-261$ & $-291$ \\
+$-183$ & $-167$ & $-137$ & $-341$ & $-147$ & $-341$ & $-329$ & $-239$ & $-263$ \\
+$-167$ & $-149$ & $-123$ & $-299$ & $-77$ & $-191$ & $-191$ & $-177$ & $-251$ \\
+$-149$ & $-129$ & $-101$ & $-267$ & $-71$ & $-173$ & $-183$ & $-81$ & $-171$ \\
+$-119$ & $-93$ & $-63$ & $-237$ & $-69$ & $-123$ & $-149$ & $-57$ & $-137$ \\
+$-71$ & $-57$ & $-41$ & $-201$ & $-41$ & $-117$ & $-113$ & $-39$ & $-123$ \\
+$-57$ & $-53$ & $-39$ & $-137$ & $-29$ & $-53$ & $-83$ & $-23$ & $-33$ \\
+$-33$ & $-23$ & $-11$ & $-29$ & $-27$ & $-11$ & $-63$ & $-3$ & $-11$ \\
+\hline
+$+19$ & $+3$ & $+39$ & $+37$ & $+31$ & $+37$ & $+61$ & $+3$ & $+3$ \\
+$+33$ & $+19$ & $+61$ & $+51$ & $+67$ & $+91$ & $+69$ & $+13$ & $+9$ \\
+$+61$ & $+57$ & $+63$ & $+99$ & $+97$ & $+159$ & $+79$ & $+19$ & $+31$ \\
+$+69$ & $+63$ & $+91$ & $+129$ & $+99$ & $+187$ & $+99$ & $+21$ & $+79$ \\
+$+97$ & $+69$ & $+121$ & $+183$ & $+133$ & $+223$ & $+453$ & $+49$ & $+177$ \\
+$+103$ & $+73$ & $+163$ & $+259$ & $+139$ & $+241$ & $+481$ & $+81$ & $+183$ \\
+$+121$ & $+91$ & $+169$ & $+267$ & $+169$ & $+249$ & $+597$ & $+99$ & $+201$ \\
+$+141$ & $+103$ & $+177$ & $+273$ & $+183$ & $+259$ & $+613$ & $+141$ & $+283$ \\
+\hline
+\end{tabular}
+\end{center}
+
 \section{База и утилиты}
 
 \subsection{Шаблон кода}
 \begin{lstlisting}
+#ifndef MATVEYPRO
+#pragma GCC optimize("O3,unroll-loops")
+#pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
+#endif
+
 #include <bits/stdc++.h>
 using namespace std;
 
-mt19937_64 rnd(chrono::steady_clock::now().time_since_epoch().count());
-ld rndForP() {return ((ld)rnd() / (ld)RAND_MAX); } // Для проверки вероятности в отжиге
+#define all(x) x.begin(),x.end()
+#define rall(x) x.rbegin(),x.rend()
+#define eb emplace_back
 
-// 200 megabytes
+
+using ll = long long;
+using ull = unsigned long long;
+using ld = long double;
+using ldb = long double;
+using _type = ll;
+using vi = vector<_type>;
+using ii = pair<_type, _type>;
+using vvi = vector<vi>;
+using vii = vector<ii>;
+using vb = vector<bool>;
+using vs = vector<string>;
+
+const ll INF = 1e9;
+const ll LINF = 1e18;
+const ld EPS = 1e-9;
+
+mt19937_64 rnd(chrono::steady_clock::now().time_since_epoch().count());
+// Вероятность в [0, 1] для имитации отжига (делим на rnd.max(), а не на RAND_MAX!)
+ld rndForP() { return (ld)rnd() / (ld)rnd.max(); }
+
 const ll MAX_MEGABYTES = 200 << 20;
 
 char buf[MAX_MEGABYTES];
@@ -89,26 +218,6 @@ void* operator new(size_t s) {
     return buf + ptr - s;
 }
 void operator delete(void*) noexcept {}
-
-#define all(x) x.begin(),x.end()
-#define rall(x) x.rbegin(),x.rend()
-#define eb emplace_back
-
-#ifndef MATVEYPRO
-#pragma GCC optimize("O3,unroll-loops")
-#pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
-#endif
-
-using ll = long long;
-using ull = unsigned long long;
-using ld = long double;
-using _type = ll;
-using vi = vector<_type>;
-using ii = pair<_type, _type>;
-using vvi = vector<vi>;
-using vii = vector<ii>;
-using vb = vector<bool>;
-using vs = vector<string>;
 
 istream& operator>>(istream& in, ii& a) {
     in >> a.first >> a.second;
@@ -164,10 +273,6 @@ signed main() {
 
 \end{lstlisting}
 
-\subsection{Быстрый ввод-вывод}
-\begin{lstlisting}[language=C++]
-\end{lstlisting}
-
 \subsection{Стресс-тестирование}
 g++ a.cpp. Файл a.bat. Запустить --- просто a.bat. Рандом хороший нужен, часто меняющийся.
 \begin{lstlisting}
@@ -192,50 +297,46 @@ goto beg
 \section{Теория чисел и алгебра}
 
 \subsection{Расширенный алгоритм Евклида}
+Находит $g = \gcd(a, b)$ и коэффициенты $x, y$ такие, что $a x + b y = g$.
 \begin{lstlisting}[language=C++]
-pair <ll, ll> gcd(ll x, ll y) {
-    if (y == 0) {
-        return {1, 0};
+ll exgcd(ll a, ll b, ll& x, ll& y) {
+    if (b == 0) {
+        x = 1; y = 0; // a * 1 + 0 * 0 = a
+        return a;
     }
-    if (x < y) {
-        swap(x, y);
-    }
-    pair <int, int> prevAns = gcd(y, x % y);
-    pair <int, int> ans = {prevAns.second, prevAns.first + (prevAns.second * (x / y))};
-    return ans;
+    ll x1, y1;
+    ll g = exgcd(b, a % b, x1, y1);
+    // b * x1 + (a - (a / b) * b) * y1 = a * y1 + b * (x1 - (a / b) * y1)
+    x = y1;
+    y = x1 - (a / b) * y1;
+    return g;
 }
 \end{lstlisting}
 
 \subsection{Обратное по составному модулю}
 Находит $x$: $a x \equiv 1 \pmod m$, либо $-1$, если $\gcd(a, m) \ne 1$.
-
 \begin{lstlisting}[language=C++]
-ll exgcd(ll a, ll b, ll& x, ll& y) {
-    if (b == 0) { x = 1; y = 0; return a; }
-    ll x1, y1;
-    ll g = exgcd(b, a % b, x1, y1);
-    x = y1;
-    y = x1 - (a / b) * y1;
-    return g;
-}
-
+// Использует exgcd из раздела выше
 ll modinv(ll a, ll m) {
+    a = (a % m + m) % m; // нормализуем a в [0, m)
     ll x, y;
     ll g = exgcd(a, m, x, y);
-    if (g != 1) return -1;
+    if (g != 1) return -1; // обратного не существует
     return (x % m + m) % m;
 }
 \end{lstlisting}
 
 \subsection{Китайская теорема об остатках (КТО)}
 Решает систему $x \equiv r_1 \pmod{m_1}$, $x \equiv r_2 \pmod{m_2}$ (модули не обязаны быть взаимно простыми). Возвращает $\{r, \operatorname{lcm}(m_1, m_2)\}$ или $\{-1, -1\}$, если решений нет.
-
 \begin{lstlisting}[language=C++]
 ii crt(ll r1, ll m1, ll r2, ll m2) {
+    r1 = (r1 % m1 + m1) % m1;
+    r2 = (r2 % m2 + m2) % m2;
     ll x, y;
-    ll g = exgcd(m1, m2, x, y);
-    if ((r2 - r1) % g != 0) return {-1, -1};
+    ll g = exgcd(m1, m2, x, y); // m1 * x + m2 * y = g
+    if ((r2 - r1) % g != 0) return {-1, -1}; // решения нет
     ll lcm = m1 / g * m2;
+    // Подбираем k: r1 + k * m1 = r2 (mod m2)
     __int128 k = (__int128)(r2 - r1) / g * x % (m2 / g);
     ll r = (ll)((r1 + k * m1) % lcm);
     if (r < 0) r += lcm;
@@ -244,34 +345,31 @@ ii crt(ll r1, ll m1, ll r2, ll m2) {
 \end{lstlisting}
 
 \subsection{Линейное решето Эратосфена}
+Находит все простые числа и минимальный простой делитель \texttt{minDiv[i]} для $2 \dots \texttt{MAXN}$ за $O(N)$.
 \begin{lstlisting}[language=C++]
-vector <ll> primes;
-vector <ll> minDiv(MAXN + 1, -1);
-for (ll i = 2; i <= MAXN; ++i) {
+vi primes;
+vi minDiv(MAXN + 1, -1); // minDiv[i] -- минимальный простой делитель числа i
+for (ll i = 2; i <= MAXN; i++) {
     if (minDiv[i] == -1) {
         primes.eb(i);
         minDiv[i] = i;
     }
-    for (auto j : primes) {
-        if (i > MAXN / j) {
-            break;
-        }
-        minDiv[val] = j;
-        if (j == minDiv[i]) {
-            break;
-        }
+    for (ll j : primes) {
+        if (i > MAXN / j) break; // защита от переполнения i * j > MAXN
+        minDiv[i * j] = j;
+        if (j == minDiv[i]) break; // каждое составное число посещаем ровно 1 раз
     }
 }
 \end{lstlisting}
 
 \subsection{Функция Эйлера}
+Количество чисел от $1$ до $a$, взаимно простых с $a$, за $O(\sqrt{a})$.
 \begin{lstlisting}[language=C++]
 ll fi(ll a) {
     ll ans = 1;
-    for (ll i = 2; i * i <= a; ++i) {
-        if (a % i != 0) {
-            continue;
-        }
+    for (ll i = 2; i * i <= a; i++) {
+        if (a % i != 0) continue;
+        // Для простого делителя p^k вклад в phi равен (p - 1) * p^(k - 1)
         ans *= i - 1;
         a /= i;
         while (a % i == 0) {
@@ -279,18 +377,127 @@ ll fi(ll a) {
             ans *= i;
         }
     }
+    if (a > 1) ans *= a - 1; // оставшийся простой делитель > sqrt(a)
     return ans;
 }
 \end{lstlisting}
 
-\subsection{Дискретное логарифмирование и корень}
-\texttt{disclog} ищет минимальное $x \ge 0$: $a^x \equiv b \pmod m$ (или $-1$).
-\texttt{proot} находит первообразный корень по простому $p$.
-\texttt{discroot} находит один корень $x^k \equiv a \pmod p$ для простого $p$ (или $-1$).
+\subsection{Тест Миллера — Рабина}
+Детерминированная проверка на простоту для всех 64-битных чисел (\texttt{ull}) за $O(12 \log n)$.
 \begin{lstlisting}[language=C++]
+ull mulmod(ull a, ull b, ull m) {
+    return (__uint128_t)a * b % m; // без переполнения для ull
+}
+
+ull getPow(ull a, ull e, ull m) {
+    ull res = 1 % m;
+    a %= m;
+    while (e > 0) {
+        if (e & 1) res = mulmod(res, a, m);
+        a = mulmod(a, a, m);
+        e >>= 1;
+    }
+    return res;
+}
+
+bool isPrime(ull n) {
+    if (n < 2) return false;
+    static const vector<ull> primes = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};
+    for (ull p : primes) {
+        if (n == p) return true;
+        if (n % p == 0) return false; // сразу отсекаем четные и малые делители
+    }
+    // Представляем n - 1 = d * 2^s (d нечетно)
+    ull d = n - 1;
+    ll s = 0;
+    while (d % 2 == 0) { d /= 2; s++; }
+    for (ull a : primes) {
+        ull x = getPow(a, d, n);
+        if (x == 1 || x == n - 1) continue; // свидетель простоты
+        bool ok = false;
+        for (ll i = 0; i < s - 1; i++) {
+            x = mulmod(x, x, n);
+            if (x == n - 1) { ok = true; break; }
+        }
+        if (!ok) return false; // составное
+    }
+    return true;
+}
+\end{lstlisting}
+
+\subsection{Сумма линейных функций по модулю}
+Считает $\sum_{i=0}^{n-1} \left\lfloor \frac{a \cdot i + b}{m} \right\rfloor$ за $O(\log m)$ при $a \ge 0, b \ge 0, m > 0$.
+\begin{lstlisting}[language=C++]
+ll floorsum(ll n, ll m, ll a, ll b) {
+    ll ans = 0;
+    while (true) {
+        // Выносим целые части из a/m и b/m
+        if (a >= m) {
+            ans += (n - 1) * n / 2 * (a / m);
+            a %= m;
+        }
+        if (b >= m) {
+            ans += n * (b / m);
+            b %= m;
+        }
+        // Переворачиваем решетку (меняем оси x и y местами)
+        ll ymax = a * n + b;
+        if (ymax < m) break;
+        n = ymax / m;
+        b = ymax % m;
+        swap(m, a);
+    }
+    return ans;
+}
+\end{lstlisting}
+
+\subsection{Метод Гаусса}
+Принимает расширенную матрицу $n \times (m + 1)$ для системы $Ax = b$. Возвращает число решений: $0$, $1$ или $2$ (бесконечно много).
+\begin{lstlisting}[language=C++]
+ll gauss(vector<vector<ld>> a, vector<ld>& ans) {
+    ll n = a.size(), m = a[0].size() - 1;
+    vi where(m, -1); // where[col] -- строка, в которой переменная col стала ведущей
+    for (ll col = 0, row = 0; col < m && row < n; col++) {
+        // Выбираем строку с максимальным по модулю элементом для устойчивости
+        ll sel = row;
+        for (ll i = row; i < n; i++)
+            if (abs(a[i][col]) > abs(a[sel][col])) sel = i;
+        if (abs(a[sel][col]) < EPS) continue; // свободная переменная
+        swap(a[sel], a[row]);
+        where[col] = row;
+        // Обнуляем столбец col во всех остальных строках
+        for (ll i = 0; i < n; i++) {
+            if (i == row) continue;
+            ld c = a[i][col] / a[row][col];
+            for (ll j = col; j <= m; j++) a[i][j] -= a[row][j] * c;
+        }
+        row++;
+    }
+    ans.assign(m, 0);
+    for (ll i = 0; i < m; i++)
+        if (where[i] != -1) ans[i] = a[where[i]][m] / a[where[i]][i];
+    // Проверяем совместность системы (нет ли 0 = не-ноль)
+    for (ll i = 0; i < n; i++) {
+        ld sum = 0;
+        for (ll j = 0; j < m; j++) sum += ans[j] * a[i][j];
+        if (abs(sum - a[i][m]) > EPS) return 0;
+    }
+    for (ll i = 0; i < m; i++)
+        if (where[i] == -1) return 2; // есть свободные переменные
+    return 1;
+}
+\end{lstlisting}
+
+\subsection{FFT и NTT}
+Умножение многочленов за $O(n \log n)$: \texttt{mulfft} в комплексных числах, \texttt{mulntt} по модулю $998244353 = 119 \cdot 2^{23} + 1$ (первообразный корень $3$).
+\begin{lstlisting}[language=C++]
+using cd = complex<double>;
+const double pi = acos(-1);
+
+// Быстрое возведение в степень по модулю (нужно для NTT)
 ll binpow(ll a, ll e, ll m) {
     ll res = 1 % m;
-    a %= m;
+    a = (a % m + m) % m;
     while (e > 0) {
         if (e & 1) res = (__int128)res * a % m;
         a = (__int128)a * a % m;
@@ -299,130 +506,119 @@ ll binpow(ll a, ll e, ll m) {
     return res;
 }
 
-ll disclog(ll a, ll b, ll m) {
-    a %= m; b %= m;
-    ll k = 1 % m, add = 0, g;
-    while ((g = gcd(a, m)) > 1) {
-        if (b == k) return add;
-        if (b % g) return -1;
-        b /= g; m /= g; add++;
-        k = (__int128)k * (a / g) % m;
+void fft(vector<cd>& a, bool inv) {
+    ll n = a.size();
+    // Бит-реверсная перестановка элементов
+    for (ll i = 1, j = 0; i < n; i++) {
+        ll bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) swap(a[i], a[j]);
     }
-    ll n = sqrt(m) + 1;
-    ll an = binpow(a, n, m);
-    unordered_map<ll, ll> vals;
-    for (ll q = 0, cur = b; q <= n; q++) {
-        vals[cur] = q;
-        cur = (__int128)cur * a % m;
-    }
-    for (ll p = 1, cur = k; p <= n; p++) {
-        cur = (__int128)cur * an % m;
-        if (vals.count(cur)) return n * p - vals[cur] + add;
-    }
-    return -1;
-}
-
-ll proot(ll p) {
-    vi fact;
-    ll phi = p - 1, n = phi;
-    for (ll i = 2; i * i <= n; i++) {
-        if (n % i == 0) {
-            fact.eb(i);
-            while (n % i == 0) n /= i;
-        }
-    }
-    if (n > 1) fact.eb(n);
-    for (ll res = 2; res <= p; res++) {
-        bool ok = true;
-        for (ll f : fact) {
-            if (binpow(res, phi / f, p) == 1) { ok = false; break; }
-        }
-        if (ok) return res;
-    }
-    return -1;
-}
-
-ll discroot(ll k, ll a, ll p) {
-    a %= p;
-    if (a == 0) return 0;
-    ll g = proot(p);
-    ll y = disclog(binpow(g, k, p), a, p);
-    if (y == -1) return -1;
-    return binpow(g, y, p);
-}
-\end{lstlisting}
-
-\subsection{Фибоначчи за O(log N)}
-\begin{lstlisting}[language=C++]
-
-\end{lstlisting}
-
-\subsection{Тест Миллера — Рабина}
-\begin{lstlisting}[language=C++]
-Быстрая проверка на простАту
-vector <ull> primes = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};
-
-bool isPrime(ull n) {
-    for (auto i : primes) {
-        if (i == n) {
-            return true;
-        }
-    }
-    ull sn = n;
-    --n;
-    ull d;
-    int s = 0;
-    while (n % 2 == 0) {
-        ++s;
-        n /= 2;
-    }
-    d = n;
-    n = sn;
-    for (auto a : primes) {
-        ull x = getPow(a, d, n);
-        if ((x == 1) || (x == n - 1)) {
-            continue;
-        }
-        ull prev = x;
-        bool flag = false;
-        for (int i = 0; i < s - 1; ++i) {
-            x = getPow(prev, 2, n);
-            if (x == n - 1) {
-                flag = true;
-                break;
+    // Бабочки Кули-Тьюки по длинам блоков 2, 4, ..., n
+    for (ll len = 2; len <= n; len <<= 1) {
+        double ang = 2 * pi / len * (inv ? -1 : 1);
+        cd wlen(cos(ang), sin(ang));
+        for (ll i = 0; i < n; i += len) {
+            cd w(1);
+            for (ll j = 0; j < len / 2; j++) {
+                cd u = a[i + j], v = a[i + j + len / 2] * w;
+                a[i + j] = u + v;
+                a[i + j + len / 2] = u - v;
+                w *= wlen;
             }
-            if ((x == 1) && (prev != n - 1)) {
-                return false;
-            }
-            prev = x;
-        }
-        if (!flag) {
-            return false;
         }
     }
-    return true;
+    if (inv) for (cd& x : a) x /= n;
 }
 
-\end{lstlisting}
+vi mulfft(const vi& a, const vi& b) {
+    vector<cd> fa(all(a)), fb(all(b));
+    ll sz = a.size() + b.size() - 1, n = 1;
+    while (n < sz) n <<= 1;
+    fa.resize(n); fb.resize(n);
+    fft(fa, false); fft(fb, false);
+    for (ll i = 0; i < n; i++) fa[i] *= fb[i];
+    fft(fa, true);
+    vi res(sz);
+    for (ll i = 0; i < sz; i++) res[i] = llround(fa[i].real());
+    return res;
+}
 
-\subsection{Сумма линейных функций по модулю}
-\begin{lstlisting}[language=C++]
+const ll nttmod = 998244353, nttroot = 3;
 
-\end{lstlisting}
+void ntt(vi& a, bool inv) {
+    ll n = a.size();
+    for (ll i = 1, j = 0; i < n; i++) {
+        ll bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) swap(a[i], a[j]);
+    }
+    for (ll len = 2; len <= n; len <<= 1) {
+        ll wlen = binpow(nttroot, (nttmod - 1) / len, nttmod);
+        if (inv) wlen = binpow(wlen, nttmod - 2, nttmod);
+        for (ll i = 0; i < n; i += len) {
+            ll w = 1;
+            for (ll j = 0; j < len / 2; j++) {
+                ll u = a[i + j], v = a[i + j + len / 2] * w % nttmod;
+                a[i + j] = u + v < nttmod ? u + v : u + v - nttmod;
+                a[i + j + len / 2] = u - v >= 0 ? u - v : u - v + nttmod;
+                w = w * wlen % nttmod;
+            }
+        }
+    }
+    if (inv) {
+        ll invn = binpow(n, nttmod - 2, nttmod);
+        for (ll& x : a) x = x * invn % nttmod;
+    }
+}
 
-\subsection{Метод Гаусса}
-\begin{lstlisting}[language=C++]
-
-\end{lstlisting}
-
-\subsection{FFT и NTT}
-\begin{lstlisting}[language=C++]
-
+vi mulntt(vi a, vi b) {
+    ll sz = a.size() + b.size() - 1, n = 1;
+    while (n < sz) n <<= 1;
+    a.resize(n); b.resize(n);
+    ntt(a, false); ntt(b, false);
+    for (ll i = 0; i < n; i++) a[i] = a[i] * b[i] % nttmod;
+    ntt(a, true);
+    a.resize(sz);
+    return a;
+}
 \end{lstlisting}
 
 \subsection{OR / AND / XOR свертки}
+Быстрое преобразование Уолша — Адамара (FWHT). Параметр \texttt{type}: $0$ --- XOR, $1$ --- OR, $2$ --- AND.
 \begin{lstlisting}[language=C++]
+void fwht(vi& a, bool inv, ll type) {
+    ll n = a.size();
+    for (ll len = 1; len < n; len <<= 1) {
+        for (ll i = 0; i < n; i += len << 1) {
+            for (ll j = 0; j < len; j++) {
+                ll u = a[i + j], v = a[i + j + len];
+                if (type == 0) { // XOR: (u, v) -> (u + v, u - v)
+                    a[i + j] = u + v;
+                    a[i + j + len] = u - v;
+                } else if (type == 1) { // OR: сумма по подмаскам (SOS)
+                    a[i + j + len] = inv ? v - u : v + u;
+                } else { // AND: сумма по надмаскам
+                    a[i + j] = inv ? u - v : u + v;
+                }
+            }
+        }
+    }
+    if (inv && type == 0)
+        for (ll& x : a) x /= n; // для XOR обратное преобразование делит на n
+}
 
+vi mulbit(vi a, vi b, ll type) {
+    ll n = 1;
+    while (n < (ll)max(a.size(), b.size())) n <<= 1;
+    a.resize(n); b.resize(n);
+    fwht(a, false, type); fwht(b, false, type);
+    for (ll i = 0; i < n; i++) a[i] *= b[i]; // покомпонентное произведение
+    fwht(a, true, type);
+    return a;
+}
 \end{lstlisting}
 
 \section{Структуры данных}
@@ -546,25 +742,191 @@ ll get(ll l, ll r, Node *&root) {
 
 \end{lstlisting}
 
-\subsection{Heavy-Light Decomposition (HLD)}
+\newpage
+
+\subsection{HLD}
 \begin{lstlisting}[language=C++]
 
+// Heavy-Light Decomposition (HLD) на ДО с полуинтервалами [tl, tr) и Lazy Propagation
+// Поддерживает прибавление на пути (+= x) и сумму на пути за O(log^2 N)
+// Вся индексация 0-based. Значения лежат в ВЕРШИНАХ.
+
+struct SegTree {
+    int n;
+    vector <ll> t, add; // t[v] отвечает за полуинтервал [tl, tr)
+
+    SegTree(int n, const vector <ll>& init) : n(n), t(4 * n, 0), add(4 * n, 0) {
+        build(1, 0, n, init);
+    }
+
+    void build(int v, int tl, int tr, const vector <ll>& init) {
+        if (tr - tl == 1) {
+            t[v] = init[tl];
+            return;
+        }
+        int tm = (tl + tr) >> 1;
+        build(v << 1, tl, tm, init);
+        build(v << 1 | 1, tm, tr, init);
+        t[v] = t[v << 1] + t[v << 1 | 1];
+    }
+
+    // Проталкивание отложенного прибавления детям [tl, tm) и [tm, tr)
+    void push(int v, int tl, int tr) {
+        if (add[v] == 0) return;
+        int tm = (tl + tr) >> 1;
+
+        t[v << 1] += add[v] * (tm - tl);
+        add[v << 1] += add[v];
+
+        t[v << 1 | 1] += add[v] * (tr - tm);
+        add[v << 1 | 1] += add[v];
+
+        add[v] = 0;
+    }
+
+    // Прибавить val на полуинтервале [l, r)
+    void update(int v, int tl, int tr, int l, int r, ll val) {
+        if (l >= r) return;
+        if (l == tl && r == tr) {
+            t[v] += val * (tr - tl);
+            add[v] += val;
+            return;
+        }
+        push(v, tl, tr);
+        int tm = (tl + tr) >> 1;
+        update(v << 1, tl, tm, l, min(r, tm), val);
+        update(v << 1 | 1, tm, tr, max(l, tm), r, val);
+        t[v] = t[v << 1] + t[v << 1 | 1];
+    }
+
+    // Сумма на полуинтервале [l, r)
+    ll query(int v, int tl, int tr, int l, int r) {
+        if (l >= r) return 0;
+        if (l == tl && r == tr) return t[v];
+        push(v, tl, tr);
+        int tm = (tl + tr) >> 1;
+        return query(v << 1, tl, tm, l, min(r, tm)) +
+               query(v << 1 | 1, tm, tr, max(l, tm), r);
+    }
+
+    // Обертки для вызова извне: передаем полуинтервал [l, r)
+    void upd(int l, int r, ll val) { update(1, 0, n, l, r, val); }
+    ll get(int l, int r) { return query(1, 0, n, l, r); }
+};
+
+void solve() {
+    int n, q;
+    cin >> n >> q;
+
+    vector <ll> a(n); // начальные значения в вершинах
+    for (int i = 0; i < n; ++i) cin >> a[i];
+
+    vector <vector <int>> g(n);
+    for (int i = 0; i < n - 1; ++i) {
+        int u, v;
+        cin >> u >> v;
+        --u; --v;
+        g[u].eb(v);
+        g[v].eb(u);
+    }
+
+    vector <int> sz(n, 1), p(n, -1), d(n, 0), head(n, 0), tin(n, 0);
+    int timer = 0;
+
+    // 1. Первый DFS: размеры поддеревьев, глубины и вынос тяжелого ребенка в g[v][0]
+    auto dfs_sz = [&](auto& self, int v, int par) -> void {
+        p[v] = par;
+        if (par != -1) {
+            g[v].erase(find(g[v].begin(), g[v].end(), par));
+        }
+        for (int& to : g[v]) {
+            d[to] = d[v] + 1;
+            self(self, to, v);
+            sz[v] += sz[to];
+            if (sz[to] > sz[g[v][0]]) {
+                swap(to, g[v][0]);
+            }
+        }
+    };
+
+    // 2. Второй DFS: раздаем tin и головы путей (head)
+    auto dfs_hld = [&](auto& self, int v) -> void {
+        tin[v] = timer++;
+        for (int to : g[v]) {
+            head[to] = (to == g[v][0] ? head[v] : to);
+            self(self, to);
+        }
+    };
+
+    dfs_sz(dfs_sz, 0, -1);
+    dfs_hld(dfs_hld, 0);
+
+    // Переставляем начальные значения в порядке tin для build за O(N)
+    vector <ll> base(n);
+    for (int i = 0; i < n; ++i) {
+        base[tin[i]] = a[i];
+    }
+    SegTree st(n, base);
+
+    // Прибавить val ко всем вершинам на пути от u до v
+    auto add_path = [&](int u, int v, ll val) -> void {
+        while (head[u] != head[v]) {
+            if (d[head[u]] < d[head[v]]) swap(u, v);
+            st.upd(tin[head[u]], tin[u] + 1, val); // полуинтервал [tin[head[u]], tin[u] + 1)
+            u = p[head[u]];
+        }
+        if (d[u] > d[v]) swap(u, v);
+        st.upd(tin[u], tin[v] + 1, val); // если значения на ребрах -> tin[u] + 1
+    };
+
+    // Узнать сумму на пути от u до v
+    auto query_path = [&](int u, int v) -> ll {
+        ll res = 0;
+        while (head[u] != head[v]) {
+            if (d[head[u]] < d[head[v]]) swap(u, v);
+            res += st.get(tin[head[u]], tin[u] + 1); // полуинтервал [tin[head[u]], tin[u] + 1)
+            u = p[head[u]];
+        }
+        if (d[u] > d[v]) swap(u, v);
+        res += st.get(tin[u], tin[v] + 1); // если значения на ребрах -> tin[u] + 1
+        return res;
+    };
+
+    while (q--) {
+        int type;
+        cin >> type;
+        if (type == 1) {
+            int u, v;
+            ll val;
+            cin >> u >> v >> val;
+            --u; --v;
+            add_path(u, v, val);
+        } else {
+            int u, v;
+            cin >> u >> v;
+            --u; --v;
+            cout << query_path(u, v) << '\n';
+        }
+    }
+}
 
 
 \end{lstlisting}
 
 \subsection{Центроидная декомпозиция}
+Строит дерево центроидов (\texttt{cpar}) за $O(n \log n)$. Обработку путей через центроид \texttt{c} вставлять в \texttt{build} сразу после \texttt{cpar[c] = p}.
 \begin{lstlisting}[language=C++]
 struct centroid {
     ll n;
     vvi g;
-    vi sz, cpar;
-    vb used;
+    vi sz, cpar; // sz -- размер поддерева, cpar[c] -- родитель в дереве центроидов
+    vb used;     // used[v] = true, если вершина уже выбрана центроидом и удалена
 
     centroid(ll n) : n(n), g(n), sz(n), cpar(n, -1), used(n, false) {}
 
     void addedge(ll u, ll v) { g[u].eb(v); g[v].eb(u); }
 
+    // 1. Считаем размеры поддеревьев в текущей компоненте
     void dfssz(ll v, ll p) {
         sz[v] = 1;
         for (ll to : g[v]) {
@@ -574,6 +936,7 @@ struct centroid {
         }
     }
 
+    // 2. Спускаемся в поддерево размера > tot / 2, пока не найдем центроид
     ll findcent(ll v, ll p, ll tot) {
         for (ll to : g[v])
             if (to != p && !used[to] && sz[to] > tot / 2)
@@ -581,12 +944,13 @@ struct centroid {
         return v;
     }
 
+    // 3. Рекурсивно строим дерево центроидов
     void build(ll v, ll p = -1) {
         dfssz(v, -1);
         ll c = findcent(v, -1, sz[v]);
         used[c] = true;
         cpar[c] = p;
-        // обработка поддерева центроида c
+        // <--- здесь обработка всех путей, проходящих через центроид c
         for (ll to : g[c])
             if (!used[to]) build(to, c);
     }
@@ -594,12 +958,13 @@ struct centroid {
 \end{lstlisting}
 
 \subsection{Dynamic Connectivity Problem (DCP)}
-Оффлайн-задача о динамической связности через ДО по времени и СНМ с откатами за $O((n + q) \log q \log n)$. Каждое ребро добавляется на отрезок времени $[l, r]$ вызовом \texttt{add(1, 0, q - 1, l, r, e)}, затем вызывается \texttt{solve(1, 0, q - 1)}.
+Оффлайн-задача о динамической связности через ДО по времени и СНМ с откатами за $O((n + q) \log q \log n)$. 0-индексация, полуинтервалы $[l, r)$. Каждое ребро добавляется на $[l, r)$ вызовом \texttt{add(0, 0, q, l, r, e)}, затем вызывается \texttt{solve(0, 0, q)}.
 \begin{lstlisting}[language=C++]
+// СНМ с эвристикой по размеру и откатами (без сжатия путей, чтобы можно было откатывать)
 struct dsu {
     vi p, sz;
-    ll comps;
-    vector<pair<ll*, ll>> hist;
+    ll comps; // текущее число компонент связности
+    vector<pair<ll*, ll>> hist; // стек изменений: {указатель, старое значение}
 
     dsu(ll n) : p(n), sz(n, 1), comps(n) { iota(all(p), 0); }
 
@@ -616,7 +981,7 @@ struct dsu {
         save(comps, comps - 1);
     }
 
-    ll snap() { return hist.size(); }
+    ll snap() { return hist.size(); } // запомнить состояние для отката
 
     void rollback(ll s) {
         while ((ll)hist.size() > s) {
@@ -628,12 +993,13 @@ struct dsu {
 
 struct dcp {
     ll q;
-    vector<vii> t;
-    vi ans;
+    vector<vii> t; // t[v] -- ребра, живущие на всем отрезке вершины v
+    vi ans;        // ans[i] -- число компонент в момент времени i
     dsu d;
 
     dcp(ll n, ll q) : q(q), t(4 * q), ans(q), d(n) {}
 
+    // Добавить ребро e на полуинтервал времени [l, r)
     void add(ll v, ll tl, ll tr, ll l, ll r, ii e) {
         if (l >= r || r <= tl || tr <= l) return;
         if (l <= tl && tr <= r) { t[v].eb(e); return; }
@@ -642,7 +1008,9 @@ struct dcp {
         add(2 * v + 2, tm, tr, l, r, e);
     }
 
+    // DFS по ДО времени: объединяем ребра узла, спускаемся, откатываем
     void solve(ll v, ll tl, ll tr) {
+        if (tl >= tr) return;
         ll s = d.snap();
         for (auto [a, b] : t[v]) d.unite(a, b);
         if (tr - tl == 1) {
@@ -660,43 +1028,165 @@ struct dcp {
 \section{Графы, паросочетания и потоки}
 
 \subsection{Мосты и точки сочленения}
+Граф задается списком смежности \texttt{g[v] = \{to, edgeid\}} (корректно обрабатывает кратные ребра). Запуск для каждой непосещенной вершины: \texttt{dfs(v, -1, g)}.
 \begin{lstlisting}[language=C++]
 ll timer = 0;
-vi tin, fup;
+vi tin, fup; // tin -- время входа, fup -- мин. tin, достижимый из поддерева по обратным ребрам
 vb used, iscut;
 vii bridges;
 
-// g[v] = {to, edgeid}, запуск: dfs(v, -1, g)
 void dfs(ll v, ll p, const vector<vii>& g) {
     used[v] = true;
     tin[v] = fup[v] = timer++;
-    ll ch = 0;
+    ll ch = 0; // число детей в дереве DFS (нужно для корня)
     for (auto [to, id] : g[v]) {
-        if (id == p) continue;
+        if (id == p) continue; // не идем обратно по тому же ребру
         if (used[to]) {
-            fup[v] = min(fup[v], tin[to]);
+            fup[v] = min(fup[v], tin[to]); // обратное ребро
         } else {
             dfs(to, id, g);
             fup[v] = min(fup[v], fup[to]);
-            if (fup[to] > tin[v]) bridges.eb(v, to);
-            if (fup[to] >= tin[v] && p != -1) iscut[v] = true;
+            if (fup[to] > tin[v]) bridges.eb(v, to); // из поддерева to нет выхода выше v
+            if (fup[to] >= tin[v] && p != -1) iscut[v] = true; // удаление v отрезает to
             ch++;
         }
     }
-    if (p == -1 && ch > 1) iscut[v] = true;
+    if (p == -1 && ch > 1) iscut[v] = true; // корень -- точка сочленения, если >= 2 детей
 }
 \end{lstlisting}
 
-\subsection{Алгоритм Тарьяна (КСС / LCA)}
+\subsection{Алгоритм Тарьяна (LCA)}
 \begin{lstlisting}[language=C++]
+
+// Алгоритм Тарьяна для LCA в оффлайне за O((N + Q) * alpha(N))
+// Вся индексация 0-based
+
+struct DSU {
+    vector <int> p, r, anc; // anc[root] хранит самую высокую вершину компоненты
+
+    DSU(int n) {
+        p.resize(n);
+        r.assign(n, 0);
+        anc.resize(n);
+        for (int i = 0; i < n; ++i) {
+            p[i] = i;
+            anc[i] = i; // изначально каждый сам себе предок
+        }
+    }
+
+    int get(int v) {
+        return (p[v] == v) ? v : (p[v] = get(p[v]));
+    }
+
+    void unite(int a, int b, int new_anc) {
+        a = get(a);
+        b = get(b);
+        if (a != b) {
+            if (r[a] < r[b]) swap(a, b);
+            p[b] = a;
+            if (r[a] == r[b]) ++r[a];
+            // после слияния по рангу корнем стал 'a', явно обновляем его предка
+            anc[a] = new_anc; 
+        }
+    }
+};
+
+void solve() {
+    int n, q;
+    cin >> n >> q;
+
+    vector <vector <int>> g(n);
+    for (int i = 0; i < n - 1; ++i) {
+        int u, v;
+        cin >> u >> v;
+        --u; --v;
+        g[u].eb(v);
+        g[v].eb(u);
+    }
+
+    // queries[u] хранит пары {соседняя_вершина_v, индекс_запроса}
+    vector <vector <pair <int, int>>> queries(n);
+    for (int i = 0; i < q; ++i) {
+        int u, v;
+        cin >> u >> v;
+        --u; --v;
+        queries[u].eb(v, i);
+        queries[v].eb(u, i); // добавляем в обе, так как не знаем, кого посетим раньше
+    }
+
+    DSU dsu(n);
+    vector <bool> used(n, false);
+    vector <int> ans(q);
+
+    auto dfs = [&](auto& self, int v, int p) -> void {
+        used[v] = true; // красим в "серый/посещенный" при входе
+
+        for (int to : g[v]) {
+            if (to == p) continue;
+            self(self, to, v);
+            // поддерево 'to' полностью обработано, клеим его к 'v'
+            // самым высоким предком объединенной компоненты становится 'v'
+            dsu.unite(v, to, v);
+        }
+
+        // проверяем все запросы, связанные с текущей вершиной 'v'
+        for (auto [u, id] : queries[v]) {
+            // если 'u' уже посещена (в текущем поддереве или в уже закрытых ветках слева),
+            // то самый высокий предок компоненты 'u' в DSU — это и есть LCA(v, u)
+            if (used[u]) {
+                ans[id] = dsu.anc[dsu.get(u)];
+            }
+        }
+    };
+
+    dfs(dfs, 0, -1); // запускаем от корня (вершина 0)
+
+    for (int i = 0; i < q; ++i) {
+        cout << ans[i] + 1 << '\n'; // возвращаем 1-индексацию для вывода
+    }
+}
+
 
 \end{lstlisting}
 
-\subsection{Алгоритм Куна}
+\subsection{Алгоритм Тарьяна КСС}
+Инициализация: \texttt{tin.assign(n, -1)}, \texttt{low.resize(n)}, \texttt{comp.resize(n)}, \texttt{inst.assign(n, false)}. Запустить \texttt{dfsscc(v, g)} из всех вершин с \texttt{tin[v] == -1}. Компоненты нумеруются в обратном топологическом порядке.
 \begin{lstlisting}[language=C++]
-vi mt, used;
-ll iter = 0;
+ll timer = 0, scccnt = 0;
+vi tin, low, comp, st; // low -- мин. tin, достижимый по ребрам в стек; comp -- номер КСС
+vb inst;               // inst[v] = true, если вершина сейчас в стеке
 
+void dfsscc(ll v, const vvi& g) {
+    tin[v] = low[v] = timer++;
+    st.eb(v); inst[v] = true;
+    for (ll to : g[v]) {
+        if (tin[to] == -1) {
+            dfsscc(to, g);
+            low[v] = min(low[v], low[to]);
+        } else if (inst[to]) {
+            low[v] = min(low[v], tin[to]); // ребро в вершину из текущей КСС
+        }
+    }
+    // Если v -- корень КСС, вынимаем всю компоненту из стека
+    if (low[v] == tin[v]) {
+        while (true) {
+            ll u = st.back(); st.pop_back();
+            inst[u] = false;
+            comp[u] = scccnt;
+            if (u == v) break;
+        }
+        scccnt++;
+    }
+}
+\end{lstlisting}
+
+\subsection{Алгоритм Куна}
+Максимальное паросочетание в двудольном графе ($n$ вершин слева, $m$ справа, ребра из $L$ в $R$).
+\begin{lstlisting}[language=C++]
+vi mt, used; // mt[to] -- пара в левой доле для вершины to из правой доли (-1 если свободна)
+ll iter = 0; // счетчик итераций, чтобы не обнулять used каждый раз
+
+// Ищет увеличивающую цепь из вершины v левой доли
 bool kuhn(ll v, const vvi& g) {
     if (used[v] == iter) return false;
     used[v] = iter;
@@ -708,26 +1198,34 @@ bool kuhn(ll v, const vvi& g) {
     }
     return false;
 }
-// mt.assign(m, -1); used.assign(n, 0);
-// for (ll v = 0; v < n; v++) { iter++; kuhn(v, g); }
+
+ll maxmatch(ll n, ll m, const vvi& g) {
+    mt.assign(m, -1); used.assign(n, 0); iter = 0;
+    ll ans = 0;
+    for (ll v = 0; v < n; v++) {
+        iter++;
+        if (kuhn(v, g)) ans++;
+    }
+    return ans;
+}
 \end{lstlisting}
 
 \subsection{Максимальное независимое множество}
 В двудольном графе (теорема Кенига). Запускаем \texttt{maxmatch}, затем из всех свободных вершин левой доли идем чередующимся DFS: по ребрам из $L$ в $R$ и по ребрам паросочетания из $R$ в $L$.
 \begin{itemize}
-    \item Минимальное вершинное покрытие: $(L \setminus \text{usedl}) \cup (R \cap \text{usedr})$.
-    \item Максимальное независимое множество: $(L \cap \text{usedl}) \cup (R \setminus \text{usedr})$.
+    \item Минимальное вершинное покрытие: $(L \setminus \texttt{usedl}) \cup (R \cap \texttt{usedr})$.
+    \item Максимальное независимое множество: $(L \cap \texttt{usedl}) \cup (R \setminus \texttt{usedr})$.
 \end{itemize}
 Функция возвращает $\{L_{\text{mis}}, R_{\text{mis}}\}$.
 \begin{lstlisting}[language=C++]
-vb usedl, usedr;
+vb usedl, usedr; // достижимость вершин левой и правой долей из свободных вершин L
 
 void dfsmis(ll v, const vvi& g) {
     usedl[v] = true;
     for (ll to : g[v]) {
         if (!usedr[to]) {
-            usedr[to] = true;
-            if (mt[to] != -1 && !usedl[mt[to]]) dfsmis(mt[to], g);
+            usedr[to] = true; // идем по ребру из L в R
+            if (mt[to] != -1 && !usedl[mt[to]]) dfsmis(mt[to], g); // и обратно по паросочетанию
         }
     }
 }
@@ -739,7 +1237,7 @@ pair<vi, vi> maxindset(ll n, ll m, const vvi& g) {
         if (mt[j] != -1) matchedl[mt[j]] = true;
     usedl.assign(n, false); usedr.assign(m, false);
     for (ll i = 0; i < n; i++)
-        if (!matchedl[i]) dfsmis(i, g);
+        if (!matchedl[i]) dfsmis(i, g); // стартуем из всех непокрытых вершин L
     vi misl, misr;
     for (ll i = 0; i < n; i++) if (usedl[i]) misl.eb(i);
     for (ll j = 0; j < m; j++) if (!usedr[j]) misr.eb(j);
@@ -750,66 +1248,376 @@ pair<vi, vi> maxindset(ll n, ll m, const vvi& g) {
 \subsection{Покрытие путями}
 \begin{lstlisting}[language=C++]
 
-\end{lstlisting}
+// Минимальное покрытие DAG вершинными (непересекающимися) путями через алгоритм Куна
+// Вся индексация 0-based. Ответ = N - max_matching.
 
-\subsection{Венгерский алгоритм}
-\begin{lstlisting}[language=C++]
+bool kuhn(int v, int timer, const vector <vector <int>>& g, vector <int>& mt, vector <int>& used) {
+    if (used[v] == timer) return false;
+    used[v] = timer;
 
-\end{lstlisting}
+    // 1. Жадный проход по свободным вершинам правой доли (ускоряет работу в разы)
+    for (int to : g[v]) {
+        if (mt[to] == -1) {
+            mt[to] = v;
+            return true;
+        }
+    }
+    // 2. Ищем увеличивающую цепь
+    for (int to : g[v]) {
+        if (kuhn(mt[to], timer, g, mt, used)) {
+            mt[to] = v;
+            return true;
+        }
+    }
+    return false;
+}
 
-\subsection{Алгоритм Эдмондса — Карпа}
-\begin{lstlisting}[language=C++]
+void solve() {
+    int n, m;
+    cin >> n >> m;
+
+    // g[u] хранит ребра из левой доли (u_out) в правую (v_in)
+    vector <vector <int>> g(n);
+    for (int i = 0; i < m; ++i) {
+        int u, v;
+        cin >> u >> v;
+        --u; --v;
+        g[u].eb(v);
+    }
+
+    vector <int> mt(n, -1);   // mt[v] = u: с кем сматчена вершина v правой доли
+    vector <int> used(n, 0);  // версионированный массив посещений
+    int timer = 0;
+    int matching = 0;
+
+    for (int i = 0; i < n; ++i) {
+        ++timer;
+        if (kuhn(i, timer, g, mt, used)) {
+            ++matching;
+        }
+    }
+
+    // Минимальное число путей
+    cout << n - matching << '\n';
+
+    // --- Восстановление путей ---
+    vector <int> nxt(n, -1);
+    for (int v = 0; v < n; ++v) {
+        if (mt[v] != -1) {
+            nxt[mt[v]] = v; // ребро mt[v] -> v вошло в паросочетание
+        }
+    }
+
+    // Старт каждого пути — вершина, в которую не вошло ни одно ребро (mt[i] == -1)
+    for (int i = 0; i < n; ++i) {
+        if (mt[i] == -1) {
+            int cur = i;
+            while (cur != -1) {
+                cout << cur + 1 << ' ';
+                cur = nxt[cur];
+            }
+            cout << '\n';
+        }
+    }
+}
 
 \end{lstlisting}
 
 \subsection{Алгоритм Диница}
 \begin{lstlisting}[language=C++]
 
+// Алгоритм Диница для поиска максимального потока за O(V^2 * E) (на единичных сетях O(E * sqrt(V)))
+// Перед первым использованием (или между тестами):
+// edge_cnt = 0; memset(head, -1, sizeof(int) * (n + 1));
+
+const int MAXN = 505;
+const int MAXM = 20005; // должно быть >= 2 * число_ребер (прямое + обратное)
+const ll LINF = 1e18;
+
+struct Edge {
+    int to, next;
+    ll cap, flow;
+} e[MAXM];
+
+int head[MAXN], level[MAXN], ptr[MAXN], q[MAXN];
+int edge_cnt = 0;
+
+// Добавление ориентированного ребра u -> v с пропускной способностью c
+// Обратное ребро хранится под индексом (i ^ 1)
+void add_edge(int u, int v, ll c) {
+    e[edge_cnt] = {v, head[u], c, 0};
+    head[u] = edge_cnt++;
+    e[edge_cnt] = {u, head[v], 0, 0}; // для неориентированного графа здесь ставим c вместо 0
+    head[v] = edge_cnt++;
+}
+
+// 1. Строим слоистую сеть (кратчайшие расстояния в ребрах от истока s)
+bool bfs(int s, int t, int n) {
+    memset(level, -1, sizeof(int) * (n + 1));
+    level[s] = 0;
+    int qh = 0, qt = 0;
+    q[qt++] = s;
+
+    while (qh < qt) {
+        int v = q[qh++];
+        for (int i = head[v]; i != -1; i = e[i].next) {
+            if (e[i].cap - e[i].flow > 0 && level[e[i].to] == -1) {
+                level[e[i].to] = level[v] + 1;
+                q[qt++] = e[i].to;
+                if (e[i].to == t) return true; // дошли до стока, дальше слои можно не строить
+            }
+        }
+    }
+    return level[t] != -1;
+}
+
+// 2. Ищем блокирующий поток в слоистой сети с удалением тупиковых вершин (ptr)
+ll dfs(int v, int t, ll pushed) {
+    if (pushed == 0 || v == t) return pushed;
+    ll total_pushed = 0;
+
+    // Ссылка &i = ptr[v] сдвигает указатель первого живого ребра, чтобы не заходить в тупики повторно
+    for (int& i = ptr[v]; i != -1; i = e[i].next) {
+        int to = e[i].to;
+        if (level[v] + 1 != level[to] || e[i].cap - e[i].flow == 0) continue;
+
+        ll tr = dfs(to, t, min(pushed - total_pushed, e[i].cap - e[i].flow));
+        if (tr == 0) {
+            level[to] = -1; // из 'to' до стока не дойти -> вычеркиваем вершину из текущей фазы
+            continue;
+        }
+        e[i].flow += tr;
+        e[i ^ 1].flow -= tr;
+        total_pushed += tr;
+        if (total_pushed == pushed) break;
+    }
+    return total_pushed;
+}
+
+// Главная функция: возвращает величину максимального потока из s в t
+// n — максимальный номер вершины (если вершины 0..n-1, передавать n-1 или размер массива)
+ll dinic(int s, int t, int n) {
+    ll flow = 0;
+    while (bfs(s, t, n)) {
+        memcpy(ptr, head, sizeof(int) * (n + 1)); // сбрасываем указатели живых ребер на начало списка
+        while (ll pushed = dfs(s, t, LINF)) {
+            flow += pushed;
+        }
+    }
+    return flow;
+}
+
+//Декомпозиция потока
+// Вызывает поиск одного пути из v в t по ребрам с положительным потоком
+ll find_path(int v, int t, ll cur_flow, vector <int>& path, vector <bool>& used) {
+    if (v == t) return cur_flow;
+    used[v] = true;
+    for (int i = head[v]; i != -1; i = e[i].next) {
+        // Берем только прямые ребра ((i & 1) == 0) с ненулевым потоком
+        if ((i & 1) == 0 && e[i].flow > 0 && !used[e[i].to]) {
+            ll pushed = find_path(e[i].to, t, min(cur_flow, e[i].flow), path, used);
+            if (pushed > 0) {
+                e[i].flow -= pushed; // сжигаем поток на ребре
+                path.eb(i);          // сохраняем индекс ребра (или вершину e[i].to)
+                return pushed;
+            }
+        }
+    }
+    return 0;
+}
+
 \end{lstlisting}
 
 \subsection{Min-Cost Max-Flow}
 \begin{lstlisting}[language=C++]
+
+// Min-Cost Max-Flow (Форд-Беллман) за O(F * N * M), где F — величина потока
+// Вся индексация 0-based. Работает с отрицательными весами (без отрицательных циклов).
+
+struct Edge {
+    int to;
+    ll left, cost;
+
+    Edge(): to(0), left(0), cost(0) {}
+    Edge(int to, ll left, ll cost): to(to), left(left), cost(cost) {}
+};
+
+vector <vector <int>> g;
+vector <Edge> edges;
+
+void addEdge(int v, int u, ll left, ll cost) {
+    g[v].eb(edges.size());
+    edges.eb(u, left, cost);
+    g[u].eb(edges.size());
+    edges.eb(v, 0, -cost); // обратное ребро со стоимостью -cost
+}
+
+// Возвращает пару {максимальный_поток, минимальная_стоимость} из s в t
+// Если нужен поток ровно K (а не максимальный) -> в while добавить условие (totalFlow < K)
+// и ограничить minLeft = min(minLeft, K - totalFlow)
+pair <ll, ll> minCostMaxFlow(int n, int s, int t) {
+    ll totalFlow = 0, totalCost = 0;
+
+    while (true) {
+        vector <ll> dist(n, LINF);
+        vector <int> lastCome(n, -1); // индекс ребра, по которому пришли в вершину
+        dist[s] = 0;
+
+        // 1. Форд-Беллман: ищем кратчайший по стоимости путь в остаточной сети
+        for (int i = 0; i < n - 1; ++i) {
+            bool changed = false; // оптимизация: выходим раньше, если релаксаций не было
+            for (int v = 0; v < n; ++v) {
+                if (dist[v] == LINF) {
+                    continue;
+                }
+                for (auto e : g[v]) {
+                    if (edges[e].left == 0) {
+                        continue;
+                    }
+                    if (dist[edges[e].to] > dist[v] + edges[e].cost) {
+                        dist[edges[e].to] = dist[v] + edges[e].cost;
+                        lastCome[edges[e].to] = e;
+                        changed = true;
+                    }
+                }
+            }
+            if (!changed) {
+                break;
+            }
+        }
+
+        if (dist[t] == LINF) {
+            break; // путей из s в t больше нет
+        }
+
+        // 2. Ищем узкое место (минимальную пропускную способность на найденном пути)
+        ll minCost = dist[t], minLeft = LINF;
+        int v = t;
+        while (v != s) {
+            minLeft = min(minLeft, edges[lastCome[v]].left);
+            v = edges[lastCome[v] ^ 1].to; // переход в предыдущую вершину через обратное ребро
+        }
+
+        // 3. Проталкиваем поток по пути и обновляем остаточную сеть
+        v = t;
+        while (v != s) {
+            edges[lastCome[v]].left -= minLeft;
+            edges[lastCome[v] ^ 1].left += minLeft;
+            v = edges[lastCome[v] ^ 1].to;
+        }
+
+        totalFlow += minLeft;
+        totalCost += (minCost * minLeft);
+    }
+
+    return {totalFlow, totalCost};
+}
+
 
 \end{lstlisting}
 
 \subsection{Алгоритм Штора — Вагнера (Min-Cut)}
 \begin{lstlisting}[language=C++]
 
+// Алгоритм Штора-Вагнера для глобального минимального разреза за O(N^3)
+// Граф неориентированный, взвешенный (матрица смежности g[n][n]). Индексация 0-based.
+
+// Принимает матрицу смежности g (передаем по значению, т.к. алгоритм стягивает вершины внутри)
+// Возвращает пару {вес_мин_разреза, вектор_вершин_одной_из_долей}
+pair <ll, vector <int>> stoerWagner(int n, vector <vector <ll>> g) {
+    ll bestCut = LINF;
+    vector <int> bestPart;
+    vector <bool> del(n, false); // помечаем стянутые (удаленные) вершины
+
+    // Для восстановления самих вершин разреза храним, какие исходные вершины влились в текущую
+    vector <vector <int>> merged(n);
+    for (int i = 0; i < n; ++i) {
+        merged[i].eb(i);
+    }
+
+    for (int phase = 0; phase < n - 1; ++phase) {
+        vector <bool> inA(n, false);
+        vector <ll> w(n, 0); // суммарный вес ребер из вершины в текущее множество A
+        int prev = -1, last = -1;
+
+        // На каждой фазе добавляем в множество A все еще не удаленные (n - phase) вершины
+        for (int step = 0; step < n - phase; ++step) {
+            int sel = -1;
+            for (int i = 0; i < n; ++i) {
+                if (!del[i] && !inA[i] && (sel == -1 || w[i] > w[sel])) {
+                    sel = i;
+                }
+            }
+
+            prev = last;
+            last = sel;
+            inA[sel] = true;
+
+            // Обновляем связность всех оставшихся вершин с множеством A
+            for (int i = 0; i < n; ++i) {
+                if (!del[i] && !inA[i]) {
+                    w[i] += g[sel][i];
+                }
+            }
+        }
+
+        // Разрез между предпоследней (prev) и последней (last) вершиной равен w[last]
+        if (w[last] < bestCut) {
+            bestCut = w[last];
+            bestPart = merged[last]; // все вершины, стянутые в last, образуют одну долю разреза
+        }
+
+        // Стягиваем last в prev: переносим все ребра и список влитых вершин
+        del[last] = true;
+        for (int i : merged[last]) {
+            merged[prev].eb(i);
+        }
+        for (int i = 0; i < n; ++i) {
+            if (!del[i] && i != prev) {
+                g[prev][i] += g[last][i];
+                g[i][prev] += g[last][i];
+            }
+        }
+    }
+
+    return {bestCut, bestPart};
+}
+
+
 \end{lstlisting}
 
 \section{Строки}
 
 \subsection{Z-функция}
+\texttt{z[i]} --- длина наибольшего общего префикса строки $s$ и суффикса $s[i..]$.
 \begin{lstlisting}[language=C++]
-ll n = s.size();
-vi z(n);
-z[0] = n;
-
-ll l = 0, r = 0;
-
-for (ll i = 1; i < n; i++) {
-    if (i <= r) {
-        z[i] = min(z[i - l], r - i + 1);
+vi zfunc(const string& s) {
+    ll n = s.size();
+    if (n == 0) return {};
+    vi z(n);
+    z[0] = n;
+    ll l = 0, r = 0; // [l, r] -- самый правый найденный Z-блок
+    for (ll i = 1; i < n; i++) {
+        if (i <= r) z[i] = min(z[i - l], r - i + 1); // переиспользуем уже посчитанное
+        while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;
+        if (i + z[i] - 1 > r) {
+            r = i + z[i] - 1;
+            l = i;
+        }
     }
-    while (i + z[i] < n && s[z[i]] == s[i + z[i]]) {
-        z[i]++;
-    }
-    if (i + z[i] - 1 > r) {
-        r = i + z[i] - 1;
-        l = i;
-    }
+    return z;
 }
-return z;
 \end{lstlisting}
 
 \subsection{Префикс-функция}
+\texttt{p[i]} --- длина наибольшего собственного префикса $s[0..i]$, совпадающего с его суффиксом.
 \begin{lstlisting}[language=C++]
 vi prefixfunc(const string& s) {
     ll n = s.size();
     vi p(n);
     for (ll i = 1; i < n; i++) {
-        ll j = p[i - 1];
-        while (j > 0 && s[i] != s[j]) j = p[j - 1];
+        ll j = p[i - 1]; // пробуем расширить предыдущий бордер
+        while (j > 0 && s[i] != s[j]) j = p[j - 1]; // откатываемся к более короткому бордеру
         if (s[i] == s[j]) j++;
         p[i] = j;
     }
@@ -819,49 +1627,1074 @@ vi prefixfunc(const string& s) {
 
 \subsection{Суффиксный массив и LCP}
 \begin{lstlisting}[language=C++]
+// Построение суффиксного массива за O(N log N) (удвоение длин циклических сдвигов)
+vector <int> buildSuffixArray(string &str) {
+    string s = str + '\0'; // нулевой символ меньше любого ASCII-символа
+    int n = s.size();
+    vector <int> sa, c(n);
+    // 1. Сжатие алфавита и сортировка подстрок длины 1
+    vector <char> forSort(s.begin(), s.end());
+    sort(forSort.begin(), forSort.end());
+    forSort.erase(unique(forSort.begin(), forSort.end()), forSort.end());
+    int classCnt = forSort.size();
+    for (int i = 0; i < n; ++i) {
+        c[i] = lower_bound(forSort.begin(), forSort.end(), s[i]) - forSort.begin();
+    }
+    vector <vector <int>> cnt(classCnt);
+    for (int i = 0; i < n; ++i) cnt[c[i]].emplace_back(i);
+    for (int i = 0; i < classCnt; ++i)
+        for (auto j : cnt[i]) sa.emplace_back(j);
 
+    // 2. Удваиваем длину сдвигов: сортировка подсчетом по первой половине
+    int len = 1;
+    vector <pair <int, int>> classPairs(n);
+    while (len < n) {
+        int prevLen = len;
+        len <<= 1;
+        cnt.assign(classCnt, vector <int> (0));
+        for (auto i : sa) {
+            int prev = i - prevLen;
+            if (prev < 0) prev = n + prev;
+            cnt[c[prev]].emplace_back(prev);
+            classPairs[prev] = {c[prev], c[i]};
+        }
+        sa.clear();
+        for (int i = 0; i < classCnt; ++i)
+            for (auto j : cnt[i]) sa.emplace_back(j);
+        // Перенумеровываем классы эквивалентности
+        classCnt = 1;
+        c[sa[0]] = 0;
+        for (int i = 1; i < (int)sa.size(); ++i) {
+            if (classPairs[sa[i]] == classPairs[sa[i - 1]]) {
+                c[sa[i]] = c[sa[i - 1]];
+                continue;
+            }
+            c[sa[i]] = c[sa[i - 1]] + 1;
+            ++classCnt;
+        }
+    }
+    vector <int> ans;
+    for (auto i : sa) if (i != n - 1) ans.emplace_back(i); // убираем фиктивный '\0'
+    return ans;
+}
+
+// Алгоритм Касаи за O(N): lcp[i] = LCP(s[suffArr[i]..], s[suffArr[i + 1]..])
+vector <int> buildLCP(string &s, vector <int> &suffArr) {
+    int n = s.size();
+    vector <int> pos(n);
+    for (int i = 0; i < n; ++i) pos[suffArr[i]] = i;
+    vector <int> lcp(n);
+    int k = 0;
+    for (int i = 0; i < n; ++i) {
+        int curPos = pos[i];
+        if (curPos == n - 1) { k = 0; continue; }
+        int len = k + 1, prev = suffArr[curPos + 1];
+        while ((len + i - 1 < n) && (len + prev - 1 < n) && (s[len + i - 1] == s[prev + len - 1])) {
+            ++len;
+        }
+        k = len - 1;
+        lcp[curPos] = k;
+        k = max(k - 1, 0); // при переходе к i + 1 длина LCP падает не более чем на 1
+    }
+    return lcp;
+}
+
+// Sparse Table поверх LCP для запросов LCP двух произвольных суффиксов за O(1)
+vector <int> lcp, pw2;
+vector <vector <int>> sparse;
+
+void buildSparse() {
+    int n = lcp.size();
+    pw2.resize(n + 1);
+    pw2[1] = 0;
+    for (int i = 2; i <= n; ++i) pw2[i] = pw2[i / 2] + 1;
+    sparse.assign(pw2[n] + 1, vector <int> (n));
+    for (int i = 0; i < n; ++i) sparse[0][i] = lcp[i];
+    for (int pw = 1; pw <= pw2[n]; ++pw) {
+        for (int l = 0; l + (1 << pw) <= n; ++l) {
+            sparse[pw][l] = min(sparse[pw - 1][l], sparse[pw - 1][l + (1 << (pw - 1))]);
+        }
+    }
+}
+
+// Минимум на отрезке [l, r] включительно (для суффиксов pos[i] < pos[j] вызывать get(pos[i], pos[j] - 1))
+int get(int l, int r) {
+    int len = (r - l + 1), pw = pw2[len];
+    return min(sparse[pw][l], sparse[pw][r - (1 << pw) + 1]);
+}
 \end{lstlisting}
 
 \subsection{Ахо — Корасик}
+После добавления всех шаблонов через \texttt{add()} вызвать \texttt{build()}. В \texttt{go} строятся готовые переходы автомата, \texttt{link} --- суффиксная ссылка, \texttt{hyperLink} --- сжатая ссылка на ближайшую терминальную вершину.
 \begin{lstlisting}[language=C++]
+struct Node {
+    Node *go[26];
+    Node *link, *hyperLink, *par;
+    int charWent;
+    vector <int> ends; // индексы шаблонов, заканчивающихся в этой вершине
 
+    Node() {
+        link = hyperLink = par = nullptr;
+        charWent = -1;
+        ends.clear();
+        for (auto &i : go) i = nullptr;
+    }
+};
+
+Node *root;
+vector <string> qs; // массив шаблонов
+int n;
+
+// 1. Строим бор из всех n шаблонов
+void add() {
+    root = new Node();
+    for (int i = 0; i < n; ++i) {
+        Node *v = root;
+        for (auto j : qs[i]) {
+            int idx = j - 'a';
+            if (!v->go[idx]) {
+                v->go[idx] = new Node();
+                v->go[idx]->par = v;
+                v->go[idx]->charWent = idx;
+            }
+            v = v->go[idx];
+        }
+        v->ends.emplace_back(i);
+    }
+}
+
+// 2. BFS-ом строим суффиксные ссылки, сжатые ссылки и полный автомат переходов
+void build() {
+    queue <Node*> q;
+    q.push(root);
+    while (!q.empty()) {
+        Node *v = q.front();
+        q.pop();
+        if (v == root) {
+            v->link = v->hyperLink = root;
+            for (int i = 0; i < 26; ++i) {
+                if (!v->go[i]) v->go[i] = root;
+                else q.push(v->go[i]);
+            }
+        } else if (v->par == root) {
+            v->link = v->hyperLink = root;
+            for (int i = 0; i < 26; ++i) {
+                if (v->go[i]) q.push(v->go[i]);
+                else v->go[i] = root->go[i];
+            }
+        } else {
+            v->link = v->par->link->go[v->charWent];
+            v->hyperLink = (!v->link->ends.empty() || v->link == root)
+                           ? v->link : v->link->hyperLink;
+            for (int i = 0; i < 26; ++i) {
+                if (v->go[i]) q.push(v->go[i]);
+                else v->go[i] = v->link->go[i];
+            }
+        }
+    }
+}
 \end{lstlisting}
 
-\subsection{Алгоритм Укконена}
-\begin{lstlisting}[language=C++]
-
-\end{lstlisting}
-
-\section{Оптимизации ДП, геометрия и эвристики}
+\section{Оптимизации ДП}
 
 \subsection{Convex Hull Trick (CHT)}
 \begin{lstlisting}[language=C++]
 
-\end{lstlisting}
+// Convex Hull Trick (CHT) для МИНИМУМА за O(log N) на запрос
+// Условие: прямые y = k * x + b добавляются в порядке УБЫВАНИЯ коэффициента k!
+// (Для МАКСИМУМА прямые должны добавляться в порядке ВОЗРАСТАНИЯ k, остальной код тот же!)
 
-\subsection{Dynamic CHT}
-\begin{lstlisting}[language=C++]
+struct Point {
+    ld x, y;
+
+    Point(): x(0), y(0) {}
+    Point(ld newX, ld newY): x(newX), y(newY) {}
+};
+
+struct Line {
+    ld k, b; // ld (long double), чтобы не было переполнений при умножении k * curX
+
+    Line(): k(0), b(0) {}
+    Line(ld newK, ld newB): k(newK), b(newB) {}
+
+    ld get(ld curX) {
+        return ((k * curX) + b);
+    }
+};
+
+Point intersect(Line a, Line b) {
+    if (a.k == b.k) {
+        return Point(-LINF, -LINF);
+    }
+    Point ans;
+    ans.x = (b.b - a.b) / (a.k - b.k);
+    ans.y = (ans.x * a.k) + a.b;
+    return ans;
+}
+
+struct ConvexHullTrick {
+    vector <Line> lines;
+    vector <Point> pts; // pts[i] — точка пересечения lines[i] и lines[i + 1]
+
+    ConvexHullTrick() {
+        lines.clear();
+        pts.clear();
+    }
+
+    // Добавление прямой newLine (k должно убывать для min / возрастать для max)
+    void add(Line newLine) {
+        if (lines.empty()) {
+            lines.eb(newLine);
+            return;
+        }
+        // Защита от параллельных прямых с одинаковым k (оставляем ту, у которой b меньше для min)
+        if (lines.back().k == newLine.k) {
+            if (newLine.b >= lines.back().b) return; // для MAX поменять >= на <=
+            lines.pop_back();
+            if (!pts.empty()) pts.pop_back();
+            if (lines.empty()) {
+                lines.eb(newLine);
+                return;
+            }
+        }
+        while (lines.size() >= 2) {
+            Point newPoint = intersect(lines[lines.size() - 2], newLine);
+            if (newPoint.x <= pts.back().x) {
+                lines.pop_back();
+                pts.pop_back();
+                continue;
+            }
+            break;
+        }
+        pts.eb(intersect(lines.back(), newLine));
+        lines.eb(newLine);
+    }
+
+    // Поиск минимума (или максимума) в точке curX за O(log N)
+    ld get(ld curX) {
+        if (lines.size() == 1) {
+            return lines.back().get(curX);
+        }
+        if (curX >= pts.back().x) {
+            return lines.back().get(curX);
+        }
+        if (curX <= pts[0].x) {
+            return lines[0].get(curX);
+        }
+        int l = 0, r = pts.size();
+        while (r - l > 1) {
+            int m = (l + r) / 2;
+            if (pts[m].x <= curX) {
+                l = m;
+            } else {
+                r = m;
+            }
+        }
+        return lines[l + 1].get(curX);
+    }
+};
+
 
 \end{lstlisting}
 
 \subsection{Дерево Ли Чао}
 \begin{lstlisting}[language=C++]
+// Дерево Ли-Чао (Li Chao Tree) на полуинтервалах [l, r) для поиска МИНИМУМА
+// Добавление прямой y = k * x + b и запрос минимума в точке x за O(log C)
+// ВНИМАНИЕ: в конструкторе Node() выставить границы координат [L, R) под задачу!
 
+struct Line {
+    ll k, b;
+
+    Line(): k(0), b(LINF) {} // пустая прямая y = +inf (не конфликтует с реальным k = INF)
+    Line(ll k, ll b): k(k), b(b) {}
+
+    ll get(ll x) {
+        if (b == LINF) return LINF;
+        return (x * k) + b;
+    }
+};
+
+struct Node {
+    ll l, r; // ll вместо int, если координаты x до 10^9!
+    Node *lf, *rg;
+    Line ln;
+
+    // Границы полуинтервала [l, r) по умолчанию -- поправить под ограничения задачи!
+    Node(): l(-1'000'000'000), r(1'000'000'001), lf(nullptr), rg(nullptr), ln() {}
+
+    Node(ll l, ll r): l(l), r(r), lf(nullptr), rg(nullptr), ln() {}
+};
+
+void add(Node *v, Line nw) {
+    if (v->ln.b == LINF) {
+        v->ln = nw;
+        return;
+    }
+    ll m = v->l + (v->r - v->l) / 2; // корректная середина даже для отрицательных l, r
+    // Для поиска МАКСИМУМА поменять все знаки '<' ниже на '>' и пустое b на -LINF
+    if (nw.get(m) < v->ln.get(m)) {
+        swap(nw, v->ln);
+    }
+    if (v->r - v->l == 1) {
+        return; // дошли до листа
+    }
+    if (nw.get(v->l) < v->ln.get(v->l)) {
+        if (!v->lf) v->lf = new Node(v->l, m);
+        add(v->lf, nw);
+        return;
+    }
+    if (nw.get(v->r - 1) < v->ln.get(v->r - 1)) {
+        if (!v->rg) v->rg = new Node(m, v->r);
+        add(v->rg, nw);
+    }
+}
+
+ll get(Node *v, ll x) {
+    if ((!v) || (x < v->l) || (x >= v->r)) {
+        return LINF; // для МАКСИМУМА возвращать -LINF
+    }
+    ll ans = v->ln.get(x);
+    ll m = v->l + (v->r - v->l) / 2;
+    if (x < m) ans = min(ans, get(v->lf, x));
+    else ans = min(ans, get(v->rg, x));
+    return ans;
+}
 \end{lstlisting}
 
-\subsection{Оптимизация Кнута и Divide \& Conquer DP}
+\subsection{Оптимизация Кнута Яо}
 \begin{lstlisting}[language=C++]
 
+// Оптимизация Кнута-Яо для ДП на подотрезках за O(N^2) вместо O(N^3)
+// Динамика: dp[l][r] = min_{l <= k < r} (dp[l][k] + dp[k + 1][r]) + cost(l, r)
+// Условие: opt[l][r - 1] <= opt[l][r] <= opt[l + 1][r]
+// Индексация 0-based (отрезки [l, r] включительно).
+
+vector <vector <ll>> dp;
+vector <vector <int>> opt;
+
+// Функция стоимости отрезка [l, r] за O(1) (например, сумма на отрезке prefs[r + 1] - prefs[l])
+ll cost(int l, int r) {
+    return 0; // <--- ПОДСТАВИТЬ СВОЮ ФУНКЦИЮ СТОИМОСТИ
+}
+
+ll knuthYao(int n) {
+    dp.assign(n, vector <ll> (n, LINF));
+    opt.assign(n, vector <int> (n, 0));
+
+    // 1. База ДП: отрезки длины 1 (l == r)
+    for (int i = 0; i < n; ++i) {
+        dp[i][i] = 0; // иногда cost(i, i), зависит от задачи (в сливании кучек камней — 0)
+        opt[i][i] = i;
+    }
+
+    // 2. Перебираем длину отрезка len от 2 до n
+    for (int len = 2; len <= n; ++len) {
+        for (int l = 0; l + len - 1 < n; ++l) {
+            int r = l + len - 1;
+            int lOpt = opt[l][r - 1];
+            int rOpt = min(r - 1, opt[l + 1][r]); // k строго меньше r, поэтому ограничиваем сверху r - 1
+
+            ll w = cost(l, r);
+            for (int k = lOpt; k <= rOpt; ++k) {
+                ll newVal = dp[l][k] + dp[k + 1][r] + w;
+                if (newVal < dp[l][r]) {
+                    dp[l][r] = newVal;
+                    opt[l][r] = k;
+                }
+            }
+        }
+    }
+
+    return dp[0][n - 1];
+}
+
+
 \end{lstlisting}
 
-\subsection{Пересечение полуплоскостей}
+\subsection{Разделяй и властвуй (оптимизация)}
 \begin{lstlisting}[language=C++]
 
+// Divide & Conquer оптимизация ДП за O(K * N * log N)
+// Динамика вида: dp[g][m] = min_{lOpt <= i <= min(m, rOpt)} (dp[g - 1][i - 1] + cost(i, m))
+// Условие применимости: opt[g][m] <= opt[g][m + 1] (монотонность точки разбиения)
+// Индексация 1-based. Полуинтервал [l, r) для m, отрезок [lOpt, rOpt] для оптимального i.
+
+vector <vector <ll>> dp; // ll вместо int, чтобы не переполнялось на больших суммах
+
+// Функция стоимости отрезка [i, m] (подставить свою под задачу, за O(1))
+ll cost(int i, int m) {
+    // Например: return prefs[m] - prefs[i - 1];
+    return 0;
+}
+
+void count(int g, int l, int r, int lOpt, int rOpt) {
+    if (l >= r) { // l >= r безопаснее, чем l == r, когда вызываем (m + 1, r) при r - l == 1
+        return;
+    }
+    int m = (l + r) / 2;
+    int mOpt = -1;
+    ll val = LINF;
+
+    // Перебираем возможные начала последнего (g-го) подотрезка в границах [lOpt, min(m, rOpt)]
+    // Если подотрезки могут быть пустыми, меняем min(m, rOpt) на min(m + 1, rOpt)
+    for (int i = lOpt; i <= min(m, rOpt); ++i) {
+        ll newVal = dp[g - 1][i - 1] + cost(i, m);
+        if (mOpt == -1 || newVal < val) { // для МАКСИМУМА поменять '<' на '>' и val = -LINF
+            val = newVal;
+            mOpt = i;
+        }
+    }
+
+    dp[g][m] = val;
+    if (r - l == 1) {
+        return;
+    }
+    count(g, l, m, lOpt, mOpt);
+    count(g, m + 1, r, mOpt, rOpt);
+}
+
+// Как вызывать в main / solve:
+// 1. База для g = 1 (первый подотрезок от 1 до i):
+//    for (int i = 1; i <= n; ++i) dp[1][i] = cost(1, i);
+// 2. Пересчет слоев g = 2..k:
+//    for (int g = 2; g <= k; ++g) {
+//        count(g, g, n + 1, g, n); // полуинтервал [g, n + 1), оптимальный i в [g, n]
+//    }
+// Ответ: dp[k][n]
+
+
 \end{lstlisting}
+
+\section{Отжиг}
 
 \subsection{Алгоритм имитации отжига}
 \begin{lstlisting}[language=C++]
 
+// Обобщенная итерация имитации отжига (Simulated Annealing) для минимизации ответа
+// Глобальные переменные (вынести над main / solve):
+// ld t = 100.0;          // начальная температура (обычно 1..1000, подбирается под разброс ответов)
+// ld alpha = 0.9999;     // коэффициент остывания (для 50000 итераций лучше 0.9998 - 0.9999)
+// int curAns;            // текущий ответ (инициализировать перед циклом!)
+// vector <int> state;    // текущее состояние (перестановка, маска, массив и т.д.)
+
+ld rndForP() {
+    return (ld)rnd() / (ld)rnd.max(); // строго [0, 1] через mt19937, а не rand()!
+}
+
+void iteration() {
+    // 1. Генерируем случайное изменение (соседнее состояние)
+    int pos1 = rnd() % n, pos2 = rnd() % n;
+    if (pos1 == pos2) {
+        t *= alpha;
+        return;
+    }
+
+    // 2. Применяем изменение (или делаем копию, если пересчет сложный)
+    // Для скорости лучше менять текущий state и откатывать при отказе, вместо копирования всего вектора за O(N)
+    swap(state[pos1], state[pos2]);
+
+    // 3. Считаем новый ответ newAns (в идеале — пересчитать дельту за O(1) или O(N), а не с нуля)
+    int newAns = calc(); // <--- ЗДЕСЬ СЧИТАЕМ НОВЫЙ ОТВЕТ
+
+    // 4. Решаем, принимаем ли переход (предполагаем, что ответ МИНИМИЗИРУЕМ)
+    // Если ответ МАКСИМИЗИРУЕМ -> меняем знаки: (newAns >= curAns) и exp((newAns - curAns) / t)
+    if (newAns <= curAns || rndForP() <= exp((ld)(curAns - newAns) / t)) {
+        curAns = newAns;
+        // если bestAns отслеживается отдельно: if (curAns < bestAns) { bestAns = curAns; bestState = state; }
+    } else {
+        // Откатываем изменение обратно, если переход не приняли
+        swap(state[pos1], state[pos2]);
+    }
+
+    // 5. Понижаем температуру
+    t *= alpha;
+}
+
+
+\end{lstlisting}
+
+\section{Геометрия}
+
+\subsection{Приколы для задачи 16}
+\begin{lstlisting}[language=C++]
+// Базовая геометрия: Point, Circle, Line, Ray, Sub (отрезок)
+struct Point {
+    ld x, y;
+
+    Point(): x(0), y(0) {}
+    Point(ld x, ld y): x(x), y(y) {}
+    Point(Point from, Point to): x(to.x - from.x), y(to.y - from.y) {}
+
+    ld operator* (Point other) const { return (x * other.x) + (y * other.y); } // скалярное произведение
+    ld operator% (Point other) const { return (x * other.y) - (y * other.x); } // векторное произведение
+    Point operator+ (Point other) const { return Point(x + other.x, y + other.y); }
+    Point operator- (Point other) const { return Point(x - other.x, y - other.y); }
+    Point operator* (ld k) const { return Point(x * k, y * k); }
+    bool operator== (Point other) const { return abs(x - other.x) <= EPS && abs(y - other.y) <= EPS; }
+
+    ld sqLen() const { return (x * x) + (y * y); }
+    ld len() const { return sqrtl(sqLen()); }
+    Point norm() const { ld l = len(); return Point(x / l, y / l); } // единичный вектор
+};
+
+struct Circle {
+    Point centre;
+    ld rad;
+    Circle(): centre(0, 0), rad(0) {}
+    Circle(Point centre, ld rad): centre(centre), rad(rad) {}
+};
+
+istream& operator>> (istream& is, Point &p) {
+    ld x, y;
+    is >> x >> y;
+    p.x = x;
+    p.y = y;
+    return is;
+}
+
+int sgn(ld x) {
+    if (x > EPS) {
+        return 1;
+    }
+    if (x < -EPS) {
+        return -1;
+    }
+    return 0;
+}
+
+bool isEq(ld a, ld b) {
+    return (abs(a - b) <= EPS);
+}
+
+bool notSmaller(ld a, ld b) {
+    return ((isEq(a, b)) || (a >= b));
+}
+
+bool notBigger(ld a, ld b) {
+    return ((isEq(a, b)) || (a <= b));
+}
+
+bool isCodirected(Point a, Point b) {
+    return (isEq(a % b, 0) && ((a * b) > 0));
+}
+
+struct Line {
+    ld a, b, c;
+
+    Line(): a(0), b(0), c(0) {}
+
+    Line(ld a, ld b, ld c): a(a), b(b), c(c) {}
+
+    Line(Point f, Point t) {
+        Point dir(f, t);
+        b = -dir.x;
+        a = dir.y;
+        c = -(a * f.x) - (b * f.y);
+    }
+
+    bool isInside(Point p) {
+        return (sgn((a * p.x) + (b * p.y) + c) == 0);
+    }
+
+    Point getProjection(Point p) {
+        ld d = (a * a) + (b * b);
+        if (isEq(d, 0)) {
+            return p;
+        }
+        ld t = (-(a * p.x) - (b * p.y) - c) / d;
+        Point ans(p.x + (a * t), p.y + (b * t));
+        return ans;
+    }
+
+    bool isParallel(Line l) {
+        Point dirA(-b, a), dirB(-l.b, l.a);
+        return (sgn(dirA % dirB) == 0);
+    }
+
+    ld getDist(Point p) {
+        Point proj = getProjection(p);
+        ld ans = Point(p, proj).len();
+        return ans;
+    }
+
+    ld getDist(Line l) {
+        if (isParallel(l)) {
+            ld d = (a * a) + (b * b);
+            return l.getDist(Point((-a * c) / d, (-b * c) / d));
+        }
+        return 0;
+    }
+};
+
+bool isParallel(Line a, Line b) {
+    Point dirA(-a.b, a.a), dirB(-b.b, b.a);
+    return (sgn(dirA % dirB) == 0);
+}
+
+struct Ray {
+    Point start, dir;
+
+    Ray(): start(0, 0), dir(0, 0) {}
+
+    Ray(Point f, Point t): start(f), dir(f, t) {}
+
+    bool isInside(Point p) {
+        Point SP(start, p);
+        return ((sgn(dir % SP) == 0) && (sgn(dir * SP) >= 0));
+    }
+
+    ld getDist(Point p) {
+        Point stP(start, p);
+        if (notBigger(stP * dir, 0)) {
+            return stP.len();
+        }
+        Line ln(start, start + dir);
+        return ln.getDist(p);
+    }
+
+    ld getDist(Line l) {
+        ld v = (l.a * start.x) + (l.b * start.y) + l.c;
+        ld d = (l.a * dir.x) + (l.b * dir.y);
+        if ((sgn(v) == 0) || ((sgn(v) * sgn(d)) < 0)) {
+            return 0;
+        }
+        return l.getDist(start);
+    }
+
+    ld getDist(Ray r) {
+        if (isInside(r.start) || r.isInside(start)) {
+            return 0;
+        }
+        ld d = dir % r.dir;
+        if (sgn(d) != 0) {
+            Point S1S2(start, r.start);
+            ld t1 = S1S2 % r.dir;
+            ld t2 = S1S2 % dir;
+            if (((sgn(t1) * sgn(d)) >= 0) && ((sgn(t2) * sgn(d)) >= 0)) {
+                return 0;
+            }
+        }
+        return min(getDist(r.start), r.getDist(start));
+    }
+};
+
+struct Sub {
+    Point A, B;
+
+    Sub(): A(0, 0), B(0, 0) {}
+
+    Sub(Point a, Point b): A(a), B(b) {}
+
+    bool isInside(Point p) {
+        Point AP(A, p), AB(A, B), PA(p, A), PB(p, B);
+        return ((sgn(AB % AP) == 0) && (sgn(PA * PB) <= 0));
+    }
+
+    ld getDist(Point p) {
+        Point AP(A, p), BP(B, p), AB(A, B), BA(B, A);
+        if (notBigger(AB * AP, 0)) {
+            return AP.len();
+        }
+        if (notBigger(BA * BP, 0)) {
+            return BP.len();
+        }
+        Line ln(A, B);
+        return ln.getDist(p);
+    }
+
+    ld getDist(Line l) {
+        ld v1 = (l.a * A.x) + (l.b * A.y) + l.c;
+        ld v2 = (l.a * B.x) + (l.b * B.y) + l.c;
+        if ((sgn(v1) * sgn(v2)) <= 0) {
+            return 0;
+        }
+        return min(l.getDist(A), l.getDist(B));
+    }
+
+    ld getDist(Ray r) {
+        if (isInside(r.start) || r.isInside(A) || r.isInside(B)) {
+            return 0;
+        }
+        Point SA(r.start, A), SB(r.start, B);
+        int c1 = sgn(r.dir % SA);
+        int c2 = sgn(r.dir % SB);
+        if ((c1 * c2) < 0) {
+            Point AB(A, B);
+            if (((sgn(SA % r.dir) * sgn(SA % AB)) > 0) && ((sgn(SB % r.dir) * sgn(SB % Point(B, A))) > 0)) {
+                return 0;
+            }
+        }
+        return min(min(r.getDist(A), r.getDist(B)), getDist(r.start));
+    }
+
+    ld getDist(Sub sb) {
+        if (isInside(sb.A) || isInside(sb.B) || sb.isInside(A) || sb.isInside(B)) {
+            return 0;
+        }
+        Point AB(A, B), CD(sb.A, sb.B);
+        int c1 = sgn(AB % Point(A, sb.A));
+        int c2 = sgn(AB % Point(A, sb.B));
+        int c3 = sgn(CD % Point(sb.A, A));
+        int c4 = sgn(CD % Point(sb.A, B));
+        if (((c1 * c2) < 0) && ((c3 * c4) < 0)) {
+            return 0;
+        }
+        return min(min(getDist(sb.A), getDist(sb.B)), min(sb.getDist(A), sb.getDist(B)));
+    }
+};
+
+\end{lstlisting}
+
+\subsection{Выпуклая оболочка}
+\begin{lstlisting}[language=C++]
+
+// Построение выпуклой оболочки за O(N log N) (алгоритм Грэхема, обход против часовой стрелки)
+// Использует твою структуру Point: конструктор Point(from, to), векторное произведение (%) и sqLen()
+
+Point basePt; // опорная точка (самая левая, при равенстве x — самая нижняя)
+
+// Полярный компаратор относительно basePt
+bool polarComp(Point a, Point b) {
+    Point va(basePt, a);
+    Point vb(basePt, b);
+    ldb cross = va % vb; // векторное произведение: > 0 если vb левее va (против часовой)
+    if (abs(cross) > EPS) {
+        return (cross > 0);
+    }
+    // Если точки лежат на одном луче из basePt — ближе идет первой
+    return (va.sqLen() < vb.sqLen());
+}
+
+// Возвращает вершины выпуклой оболочки в порядке обхода ПРОТИВ часовой стрелки
+// Без лишних точек, лежащих строго на сторонах оболочки
+vector <Point> convexHull(vector <Point> pts) {
+    if (pts.size() <= 1) {
+        return pts;
+    }
+
+    // 1. Находим самую левую-нижнюю точку и ставим ее в pts[0]
+    int idx = 0;
+    for (int i = 1; i < pts.size(); ++i) {
+        if ((pts[i].x < pts[idx].x) || ((pts[i].x == pts[idx].x) && (pts[i].y < pts[idx].y))) {
+            idx = i;
+        }
+    }
+    swap(pts[0], pts[idx]);
+    basePt = pts[0];
+
+    // 2. Сортируем остальные точки по полярному углу относительно basePt
+    sort(pts.begin() + 1, pts.end(), polarComp);
+
+    // 3. Строим оболочку стеком (убираем все правые повороты и коллинеарные точки на границе)
+    vector <Point> st;
+    for (int i = 0; i < pts.size(); ++i) {
+        // Пока поворот из st[sz - 2] -> st.back() -> pts[i] не строго левый (<= EPS), выкидываем вершину
+        while (st.size() >= 2) {
+            Point lastVec(st[st.size() - 2], st.back());
+            Point newVec(st.back(), pts[i]);
+            if ((lastVec % newVec) <= EPS) {
+                st.pop_back();
+                continue;
+            }
+            break;
+        }
+        // Защита от дубликатов самой basePt (если во входе были одинаковые точки)
+        if ((!st.empty()) && (st.back() == pts[i])) {
+            continue;
+        }
+        st.eb(pts[i]);
+    }
+
+    return st;
+}
+
+
+\end{lstlisting}
+
+\subsection{Касательные из точки к окружности}
+\begin{lstlisting}[language=C++]
+
+// Возвращает пару точек касания из точки p к окружности c.
+// Если точка внутри окружности -> {Point(-INF, -INF), Point(-INF, -INF)}
+// Если точка на окружности     -> {p, Point(-INF, -INF)}
+// Если точка снаружи           -> {t1, t2}
+pair <Point, Point> tangents(Circle c, Point p) {
+    Point bad(-INF, -INF);
+    Point cp(c.centre, p); // вектор от центра окружности O к точке P
+    ldb d2 = cp.sqLen();
+    ldb r2 = c.rad * c.rad;
+
+    // 1. Точка внутри окружности -> касательных нет
+    if (d2 < r2 - EPS) {
+        return {bad, bad};
+    }
+
+    // 2. Точка на окружности -> 1 точка касания
+    if (abs(d2 - r2) <= EPS) {
+        return {p, bad};
+    }
+
+    // 3. Точка снаружи -> 2 точки касания
+    ldb d = sqrtl(d2);
+    ldb h = sqrtl(max((ldb)0.0, d2 - r2));
+
+    Point dir = cp.norm();
+    Point perp(-dir.y, dir.x);
+
+    Point base = c.centre + (dir * (r2 / d));
+    Point offset = perp * ((c.rad * h) / d);
+
+    Point t1 = base + offset;
+    Point t2 = base + (offset * (-1));
+    return {t1, t2};
+}
+
+
+\end{lstlisting}
+
+\subsection{Касательные к многоугольнику параллельные данной прямой}
+\begin{lstlisting}[language=C++]
+
+// Опорные прямые (касательные) к выпуклому многоугольнику за O(log N) на запрос,
+// параллельные заданной прямой ln (использует твои Point и Line)
+
+// Делит все векторы на 2 полуплоскости, т.к. векторное произведение (%) транзитивно только внутри 180 градусов:
+// true  -> верхняя полуплоскость: угол в [0, 180) (y > 0 или y == 0 и x >= 0)
+// false -> нижняя полуплоскость:  угол в [180, 360) (y < 0 или y == 0 и x < 0)
+bool isUp(Point v) {
+    if (v.y != 0) {
+        return (v.y > 0);
+    }
+    return (v.x >= 0);
+}
+
+// Храним стороны многоугольника в виде пар {вектор_стороны, начальная_вершина_стороны}
+vector <pair <Point, Point>> sidesUp;   // стороны, смотрящие в верхнюю полуплоскость
+vector <pair <Point, Point>> sidesDown; // стороны, смотрящие в нижнюю полуплоскость
+
+// Полярный компаратор для сортировки сторон внутри одной полуплоскости по возрастанию угла.
+// a.first % b.first > 0 означает, что поворот от вектора стороны 'a' к 'b' идет против часовой стрелки.
+// Используем строгое '>', чтобы std::sort не падал на параллельных сторонах (strict weak ordering).
+bool comp2(pair <Point, Point> a, pair <Point, Point> b) {
+    return (a.first % b.first > 0);
+}
+
+// 1. Разбиваем стороны выпуклого многоугольника cHull (против часовой стрелки) на верхние и нижние
+// и сортируем их по полярному углу за O(M log M). Вызывать ОДИН РАЗ для многоугольника.
+void buildSides(const vector <Point> &cHull) {
+    sidesUp.clear();
+    sidesDown.clear();
+    for (int i = 0; i < cHull.size(); ++i) {
+        Point nw(cHull[i], cHull[(i + 1) % cHull.size()]); // вектор текущей стороны
+        if (isUp(nw)) {
+            sidesUp.emplace_back(nw, cHull[i]);
+        } else {
+            sidesDown.emplace_back(nw, cHull[i]);
+        }
+    }
+    sort(sidesUp.begin(), sidesUp.end(), comp2);
+    sort(sidesDown.begin(), sidesDown.end(), comp2);
+}
+
+// 2. Возвращает пару опорных прямых {touch1, touch2}, параллельных прямой ln (touch1.c <= touch2.c) за O(log M).
+// Прямая ln пересекает многоугольник <=> (ln.c >= touch1.c) && (ln.c <= touch2.c).
+pair <Line, Line> getTangentLines(const vector <Point> &cHull, Line ln) {
+    // Вырожденный случай: многоугольник состоит из одной точки
+    if (cHull.size() == 1) {
+        Line touch(ln.a, ln.b, -((ln.a * cHull[0].x) + (ln.b * cHull[0].y)));
+        return {touch, touch};
+    }
+
+    // Берем направляющий вектор прямой ln и загоняем его в верхнюю полуплоскость [0, 180)
+    Point dir(-ln.b, ln.a);
+    if (!isUp(dir)) {
+        dir = dir * (-1);
+    }
+    Line touch1(ln.a, ln.b, 0), touch2(ln.a, ln.b, 0);
+
+    // Ищем первую точку касания (там, где наклон сторон sidesUp перешагивает через направление dir)
+    if (sidesUp.back().first % dir >= 0) {
+        Point tch1 = sidesDown[0].second;
+        touch1.c = -((ln.a * tch1.x) + (ln.b * tch1.y));
+    } else if (dir % sidesUp[0].first >= 0) {
+        Point tch1 = sidesUp[0].second;
+        touch1.c = -((ln.a * tch1.x) + (ln.b * tch1.y));
+    } else {
+        int l = 0, r = sidesUp.size() - 1;
+        while (r - l > 1) {
+            int m = (l + r) / 2;
+            if (sidesUp[m].first % dir >= 0) {
+                l = m;
+            } else {
+                r = m;
+            }
+        }
+        Point tch1 = sidesUp[l + 1].second;
+        touch1.c = -((ln.a * tch1.x) + (ln.b * tch1.y));
+    }
+
+    // Разворачиваем dir в нижнюю полуплоскость [180, 360) и ищем вторую точку касания по sidesDown
+    dir = dir * (-1);
+    if (dir % sidesDown[0].first >= 0) {
+        Point tch2 = sidesDown[0].second;
+        touch2.c = -((ln.a * tch2.x) + (ln.b * tch2.y));
+    } else if (sidesDown.back().first % dir >= 0) {
+        Point tch2 = sidesUp[0].second;
+        touch2.c = -((ln.a * tch2.x) + (ln.b * tch2.y));
+    } else {
+        int l = 0, r = sidesDown.size() - 1;
+        while (r - l > 1) {
+            int m = (l + r) / 2;
+            if (sidesDown[m].first % dir >= 0) {
+                l = m;
+            } else {
+                r = m;
+            }
+        }
+        Point tch2 = sidesDown[l + 1].second;
+        touch2.c = -((ln.a * tch2.x) + (ln.b * tch2.y));
+    }
+
+    // Упорядочиваем опорные прямые по свободному члену c
+    if (touch1.c > touch2.c) {
+        swap(touch1, touch2);
+    }
+    return {touch1, touch2};
+}
+
+\end{lstlisting}
+
+\subsection{Сумма Минковского}
+\begin{lstlisting}[language=C++]
+// Сумма Минковского двух произвольных множеств точек A и B за O((N + M) log(N + M))
+// Использует Point (операторы +, %, Point(from, to)) и convexHull(pts)
+
+// Сдвигает многоугольник так, чтобы в индексе 0 стояла самая НИЖНЯЯ-ЛЕВАЯ точка (мин. y, затем мин. x)
+// Тогда все ребра идут по возрастанию полярного угла в [0, 2*pi)
+void reorderPolygon(vector <Point> &p) {
+    int pos = 0;
+    for (int i = 1; i < (int)p.size(); ++i) {
+        if ((p[i].y < p[pos].y) || ((p[i].y == p[pos].y) && (p[i].x < p[pos].x))) {
+            pos = i;
+        }
+    }
+    rotate(p.begin(), p.begin() + pos, p.end());
+}
+
+// Полуплоскость вектора для точного сравнения углов в [0, 2*pi) без ошибок при разнице > 180 град.
+int halfPlane(Point v) {
+    return (v.y < 0 || (v.y == 0 && v.x < 0)) ? 1 : 0;
+}
+
+// -1 если угол a меньше b, +1 если больше, 0 если сонаправлены
+int cmpAngle(Point a, Point b) {
+    int ha = halfPlane(a), hb = halfPlane(b);
+    if (ha != hb) return ha < hb ? -1 : 1;
+    ldb c = a % b;
+    if (c > EPS) return -1;
+    if (c < -EPS) return 1;
+    return 0;
+}
+
+// Возвращает выпуклую оболочку суммы Минковского A + B = {a + b | a in A, b in B}
+vector <Point> minkowskiSum(vector <Point> ptsA, vector <Point> ptsB) {
+    vector <Point> a = convexHull(ptsA);
+    vector <Point> b = convexHull(ptsB);
+    reorderPolygon(a);
+    reorderPolygon(b);
+
+    int n = a.size(), m = b.size();
+    if (n == 1) { for (auto &p : b) p = p + a[0]; return b; }
+    if (m == 1) { for (auto &p : a) p = p + b[0]; return a; }
+
+    vector <Point> res;
+    Point cur = a[0] + b[0];
+    res.push_back(cur);
+
+    // Сливаем ребра обоих многоугольников в порядке возрастания полярного угла за O(N + M)
+    int i = 0, j = 0;
+    while ((i < n) || (j < m)) {
+        Point sideA(a[i % n], a[(i + 1) % n]);
+        Point sideB(b[j % m], b[(j + 1) % m]);
+
+        if (j == m) {
+            cur = cur + sideA; ++i;
+        } else if (i == n) {
+            cur = cur + sideB; ++j;
+        } else {
+            int c = cmpAngle(sideA, sideB);
+            if (c < 0) { cur = cur + sideA; ++i; }
+            else if (c > 0) { cur = cur + sideB; ++j; }
+            else { cur = cur + sideA + sideB; ++i; ++j; } // сонаправленные стороны сливаем в одну
+        }
+
+        if ((i < n) || (j < m)) res.push_back(cur);
+    }
+    return res;
+}
+\end{lstlisting}
+
+\subsection{Пересечение полуплоскостей}
+Каждая полуплоскость \texttt{hp(a, b)} задает область слева от вектора $\overrightarrow{ab}$. Возвращает вершины выпуклого многоугольника в порядке против часовой стрелки за $O(n \log n)$ (ограниченного квадратом $[-10^9, 10^9]^2$).
+\begin{lstlisting}[language=C++]
+struct pt {
+    ld x, y;
+    pt operator+(pt o) const { return {x + o.x, y + o.y}; }
+    pt operator-(pt o) const { return {x - o.x, y - o.y}; }
+    pt operator*(ld k) const { return {x * k, y * k}; }
+    ld cross(pt o) const { return x * o.y - y * o.x; }
+};
+
+struct hp {
+    pt p, d; // точка p и направляющий вектор d; полуплоскость -- слева от d
+    ld ang;
+    hp(pt a, pt b) : p(a), d(b - a), ang(atan2(d.y, d.x)) {}
+    bool out(pt q) const { return d.cross(q - p) < -EPS; } // точка строго снаружи полуплоскости
+    bool operator<(const hp& o) const { return ang < o.ang; }
+};
+
+// Точка пересечения граничных прямых двух непараллельных полуплоскостей
+pt inter(hp a, hp b) {
+    ld t = (b.p - a.p).cross(b.d) / a.d.cross(b.d);
+    return a.p + a.d * t;
+}
+
+vector<pt> hpinter(vector<hp> h) {
+    const ld inf = 1e9;
+    // Добавляем ограничивающий квадрат, чтобы пересечение всегда было конечным
+    pt box[4] = {{-inf, -inf}, {inf, -inf}, {inf, inf}, {-inf, inf}};
+    for (ll i = 0; i < 4; i++) h.eb(box[i], box[(i + 1) % 4]);
+    sort(all(h)); // сортируем полуплоскости по полярному углу вектора d
+    deque<hp> dq;
+    for (auto& cur : h) {
+        // Выкидываем с конца и с начала дека полуплоскости, чье пересечение отсекается cur
+        while (dq.size() >= 2 && cur.out(inter(dq[dq.size() - 2], dq.back())))
+            dq.pop_back();
+        while (dq.size() >= 2 && cur.out(inter(dq[0], dq[1])))
+            dq.pop_front();
+        // Обработка параллельных полуплоскостей
+        if (!dq.empty() && abs(cur.d.cross(dq.back().d)) < EPS) {
+            if (cur.d.x * dq.back().d.x + cur.d.y * dq.back().d.y < 0) {
+                if (cur.out(dq.back().p)) return {}; // противоположные и не пересекаются
+            } else {
+                if (cur.out(dq.back().p)) dq.pop_back(); // оставляем более жесткую
+                else continue;
+            }
+        }
+        dq.push_back(cur);
+    }
+    // Финальная чистка стыка между началом и концом дека
+    while (dq.size() >= 3 && dq[0].out(inter(dq[dq.size() - 2], dq.back())))
+        dq.pop_back();
+    while (dq.size() >= 3 && dq.back().out(inter(dq[0], dq[1])))
+        dq.pop_front();
+    if (dq.size() < 3) return {};
+    vector<pt> poly;
+    for (ll i = 0; i < (ll)dq.size(); i++)
+        poly.eb(inter(dq[i], dq[(i + 1) % dq.size()]));
+    return poly;
+}
 \end{lstlisting}
 
 \end{document}
